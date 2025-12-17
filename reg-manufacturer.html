@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as Manufacturer - AGTM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Manufacturer Specific Styles */
+        .file-upload {
+            border: 2px dashed var(--color-beige);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--color-gold);
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 2.5rem;
+            color: var(--color-bronze);
+            margin-bottom: 10px;
+        }
+        
+        .file-list {
+            margin-top: 15px;
+        }
+        
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-light-gray);
+            padding: 10px 15px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+        }
+        
+        .file-remove {
+            color: #dc3545;
+            cursor: pointer;
+        }
+        
+        .product-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .category-tag {
+            background-color: var(--color-light-gray);
+            border: 1px solid var(--color-beige);
+            border-radius: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-tag.selected {
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            border-color: var(--color-gold);
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-globe-africa" style="color: var(--color-gold); font-size: 2rem"></i>
+                    <div class="logo-text">AG<span>TM</span></div>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="manufacturer.html">Manufacturer</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn">Register</a>
+                    <a href="index.html#cart" style="position: relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" style="display: none">0</span>
+                    </a>
+                </div>
+
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Registration Hero -->
+    <section class="hero" style="background: linear-gradient(135deg, var(--color-deep-brown), var(--color-medium-brown)); padding: var(--spacing-xl) 0;">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Register as Manufacturer</h1>
+                <p>Showcase your products to global buyers on AGTM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="categories" style="padding: var(--spacing-xl) 0; background-color: var(--color-light-gray);">
+        <div class="container">
+            <div class="registration-container" style="max-width: 800px; margin: 0 auto;">
+                <div class="registration-steps" style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-xl); position: relative;">
+                    <div class="step" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number" style="width: 40px; height: 40px; background-color: var(--color-gold); color: var(--color-charcoal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto var(--spacing-sm);">
+                            1
+                        </div>
+                        <div class="step-label" style="font-weight: 600;">Business Info</div>
+                    </div>
+                    <div class="step" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number" style="width: 40px; height: 40px; background-color: var(--color-beige); color: var(--color-deep-brown); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto var(--spacing-sm);">
+                            2
+                        </div>
+                        <div class="step-label" style="font-weight: 600;">Manufacturing Info</div>
+                    </div>
+                    <div class="step" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number" style="width: 40px; height: 40px; background-color: var(--color-beige); color: var(--color-deep-brown); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto var(--spacing-sm);">
+                            3
+                        </div>
+                        <div class="step-label" style="font-weight: 600;">Verification</div>
+                    </div>
+                    <div style="position: absolute; top: 20px; left: 50px; right: 50px; height: 2px; background-color: var(--color-beige); z-index: -1;"></div>
+                </div>
+
+                <div class="registration-form-container" style="background-color: var(--color-white); border-radius: var(--radius-lg); padding: var(--spacing-xl); box-shadow: var(--shadow-md);">
+                    <h2 style="text-align: center; margin-bottom: var(--spacing-xl);">Manufacturer Registration</h2>
+                    
+                    <form id="manufacturerRegistrationForm">
+                        <!-- Business Information -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Business Information
+                            </h3>
+                            
+                            <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Business Name *</label>
+                                    <input type="text" id="manufacturerName" class="search-input" required style="width: 100%;">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Business Registration Number *</label>
+                                    <input type="text" id="manufacturerRegNumber" class="search-input" required style="width: 100%;">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Business Type *</label>
+                                    <select id="manufacturerBusinessType" class="search-input" required style="width: 100%;">
+                                        <option value="">Select Business Type</option>
+                                        <option value="sole_proprietorship">Sole Proprietorship</option>
+                                        <option value="partnership">Partnership</option>
+                                        <option value="limited_liability">Limited Liability Company</option>
+                                        <option value="corporation">Corporation</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Year Established *</label>
+                                    <input type="number" id="yearEstablished" class="search-input" required style="width: 100%;" min="1900" max="2025" value="2020">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Contact Person *</label>
+                                    <input type="text" id="contactPerson" class="search-input" required style="width: 100%;">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Email Address *</label>
+                                    <input type="email" id="manufacturerEmail" class="search-input" required style="width: 100%;">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Phone Number *</label>
+                                    <input type="tel" id="manufacturerPhone" class="search-input" required style="width: 100%;" placeholder="+234">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Website</label>
+                                    <input type="url" id="manufacturerWebsite" class="search-input" style="width: 100%;" placeholder="https://">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Business Address *</label>
+                                <textarea id="manufacturerAddress" class="search-input" required style="width: 100%; height: 100px; resize: vertical;"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Business Description *</label>
+                                <textarea id="manufacturerDescription" class="search-input" required style="width: 100%; height: 120px; resize: vertical;" placeholder="Describe your manufacturing business, expertise, and values..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Manufacturing Information -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Manufacturing Information
+                            </h3>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Manufacturing Categories *</label>
+                                <div class="product-categories">
+                                    <div class="category-tag" data-value="footwear">Footwear</div>
+                                    <div class="category-tag" data-value="textiles">Textiles & Fabrics</div>
+                                    <div class="category-tag" data-value="garments">Garments & Apparel</div>
+                                    <div class="category-tag" data-value="leather">Leather Goods</div>
+                                    <div class="category-tag" data-value="accessories">Accessories</div>
+                                    <div class="category-tag" data-value="bags">Bags & Luggage</div>
+                                    <div class="category-tag" data-value="home_textiles">Home Textiles</div>
+                                    <div class="category-tag" data-value="other">Other</div>
+                                </div>
+                                <input type="hidden" id="manufacturingCategories" required>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Number of Employees</label>
+                                <select id="employees" class="search-input" style="width: 100%;">
+                                    <option value="">Select Range</option>
+                                    <option value="1-5">1-5 employees</option>
+                                    <option value="6-20">6-20 employees</option>
+                                    <option value="21-50">21-50 employees</option>
+                                    <option value="51-100">51-100 employees</option>
+                                    <option value="100+">100+ employees</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Manufacturing Process</label>
+                                <textarea id="manufacturingProcess" class="search-input" style="width: 100%; height: 100px; resize: vertical;" placeholder="Briefly describe your manufacturing process, technology used, quality control..."></textarea>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Certifications (if any)</label>
+                                <textarea id="certifications" class="search-input" style="width: 100%; height: 80px; resize: vertical;" placeholder="List any quality certifications, ISO standards, etc..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Verification Documents -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Verification Documents
+                            </h3>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Upload Business Registration Certificate *</label>
+                                <div class="file-upload" id="regCertificateUpload">
+                                    <i class="fas fa-file-upload"></i>
+                                    <p>Click to upload or drag and drop</p>
+                                    <p style="font-size: 0.9rem; color: var(--color-gray);">PDF, JPG, or PNG (Max 5MB)</p>
+                                </div>
+                                <div class="file-list" id="regCertificateList"></div>
+                                <input type="file" id="regCertificate" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Upload National ID of Director/Owner *</label>
+                                <div class="file-upload" id="nationalIdUpload">
+                                    <i class="fas fa-id-card"></i>
+                                    <p>Click to upload or drag and drop</p>
+                                    <p style="font-size: 0.9rem; color: var(--color-gray);">PDF, JPG, or PNG (Max 5MB)</p>
+                                </div>
+                                <div class="file-list" id="nationalIdList"></div>
+                                <input type="file" id="nationalId" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Additional Documents (Optional)</label>
+                                <div class="file-upload" id="additionalDocsUpload">
+                                    <i class="fas fa-folder-plus"></i>
+                                    <p>Tax clearance, factory photos, product catalog, etc.</p>
+                                    <p style="font-size: 0.9rem; color: var(--color-gray);">PDF, JPG, or PNG (Max 10MB each)</p>
+                                </div>
+                                <div class="file-list" id="additionalDocsList"></div>
+                                <input type="file" id="additionalDocs" accept=".pdf,.jpg,.jpeg,.png" multiple style="display: none;">
+                            </div>
+                        </div>
+
+                        <!-- Account Information -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Account Information
+                            </h3>
+                            
+                            <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Password *</label>
+                                    <input type="password" id="manufacturerPassword" class="search-input" required style="width: 100%;">
+                                    <div class="password-strength" style="margin-top: var(--spacing-xs); font-size: 0.8rem; color: var(--color-gray);"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Confirm Password *</label>
+                                    <input type="password" id="manufacturerConfirmPassword" class="search-input" required style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Terms & Conditions
+                            </h3>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <div style="background-color: var(--color-light-gray); padding: var(--spacing-md); border-radius: var(--radius-md); max-height: 150px; overflow-y: auto; margin-bottom: var(--spacing-md);">
+                                    <p><strong>AGTM Manufacturer Agreement</strong></p>
+                                    <p>1. You warrant that all products listed are manufactured by you.</p>
+                                    <p>2. You agree to maintain product quality as described in listings.</p>
+                                    <p>3. AGTM may verify your manufacturing facility.</p>
+                                    <p>4. You are responsible for accurate product descriptions.</p>
+                                    <p>5. AGTM takes 3% commission on successful transactions.</p>
+                                    <p>6. You agree to respond to buyer inquiries within 48 hours.</p>
+                                </div>
+                                
+                                <div class="form-check" style="display: flex; align-items: flex-start; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+                                    <input type="checkbox" id="manufacturerTerms" required style="margin-top: 4px;">
+                                    <label for="manufacturerTerms" style="font-size: 0.9rem;">I agree to the AGTM Manufacturer Agreement *</label>
+                                </div>
+                                
+                                <div class="form-check" style="display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                                    <input type="checkbox" id="manufacturerNewsletter">
+                                    <label for="manufacturerNewsletter" style="font-size: 0.9rem;">Subscribe for buyer leads and platform updates</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-md);">
+                            <a href="register.html" class="btn btn-outline">
+                                <i class="fas fa-arrow-left"></i> Back to Account Types
+                            </a>
+                            
+                            <div style="display: flex; gap: var(--spacing-md);">
+                                <button type="button" id="saveManufacturerDraft" class="btn btn-outline">
+                                    Save as Draft
+                                </button>
+                                <button type="submit" class="btn">
+                                    Register as Manufacturer <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="login-link" style="text-align: center; margin-top: var(--spacing-xl);">
+                    <p>Already have an account? <a href="login.html" style="color: var(--color-gold); font-weight: 600;">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturer Benefits -->
+    <section class="featured-suppliers" style="padding: var(--spacing-xl) 0;">
+        <div class="container">
+            <h2 class="section-title">Benefits for Manufacturers</h2>
+            
+            <div class="suppliers-grid">
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-users" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>Direct Buyer Access</h3>
+                    <p>Connect directly with buyers worldwide</p>
+                </div>
+                
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-badge-check" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>Verified Badge</h3>
+                    <p>Get verified to build trust with buyers</p>
+                </div>
+                
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-chart-line" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>Business Insights</h3>
+                    <p>Get market trends and buyer analytics</p>
+                </div>
+                
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-ship" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>Export Support</h3>
+                    <p>Assistance with international shipping</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">AGTM</div>
+                    <p>Aba Global Trade Marketplace connects Nigerian manufacturers with global buyers and suppliers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="suppliers.html">Suppliers</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="#forgot-password">Forgot Password</a></li>
+                        <li><a href="#account-help">Account Help</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aba Global Trade Marketplace (AGTM). All rights reserved.</p>
+                <p style="font-size: 0.9rem; margin-top: var(--spacing-xs); color: var(--color-gray);">
+                    Connecting Aba to the World | Made in Nigeria
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div style="text-align: center; padding: var(--spacing-lg);">
+                <div style="width: 80px; height: 80px; background-color: var(--color-gold); color: var(--color-charcoal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto var(--spacing-lg);">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2>Manufacturer Registration Submitted!</h2>
+                <p style="margin-bottom: var(--spacing-lg);">
+                    Your application has been received. Our team will verify your documents within 2-3 business days.
+                </p>
+                <div style="display: flex; gap: var(--spacing-md); justify-content: center;">
+                    <a href="login.html" class="btn">Go to Login</a>
+                    <a href="index.html" class="btn btn-outline">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category tags selection
+            const categoryTags = document.querySelectorAll('.category-tag');
+            const categoriesInput = document.getElementById('manufacturingCategories');
+            let selectedCategories = [];
+            
+            categoryTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    const value = this.dataset.value;
+                    
+                    if (this.classList.contains('selected')) {
+                        selectedCategories.push(value);
+                    } else {
+                        selectedCategories = selectedCategories.filter(item => item !== value);
+                    }
+                    
+                    categoriesInput.value = selectedCategories.join(',');
+                });
+            });
+            
+            // File upload functionality
+            const fileUploads = {
+                regCertificate: {
+                    uploadElement: document.getElementById('regCertificateUpload'),
+                    inputElement: document.getElementById('regCertificate'),
+                    listElement: document.getElementById('regCertificateList')
+                },
+                nationalId: {
+                    uploadElement: document.getElementById('nationalIdUpload'),
+                    inputElement: document.getElementById('nationalId'),
+                    listElement: document.getElementById('nationalIdList')
+                },
+                additionalDocs: {
+                    uploadElement: document.getElementById('additionalDocsUpload'),
+                    inputElement: document.getElementById('additionalDocs'),
+                    listElement: document.getElementById('additionalDocsList')
+                }
+            };
+            
+            Object.keys(fileUploads).forEach(key => {
+                const upload = fileUploads[key];
+                
+                upload.uploadElement.addEventListener('click', () => {
+                    upload.inputElement.click();
+                });
+                
+                upload.inputElement.addEventListener('change', function(e) {
+                    handleFileUpload(this.files, upload.listElement, key === 'additionalDocs');
+                });
+                
+                // Drag and drop
+                upload.uploadElement.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    upload.uploadElement.style.borderColor = 'var(--color-gold)';
+                    upload.uploadElement.style.backgroundColor = 'rgba(212, 175, 55, 0.1)';
+                });
+                
+                upload.uploadElement.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    upload.uploadElement.style.borderColor = 'var(--color-beige)';
+                    upload.uploadElement.style.backgroundColor = '';
+                });
+                
+                upload.uploadElement.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    upload.uploadElement.style.borderColor = 'var(--color-beige)';
+                    upload.uploadElement.style.backgroundColor = '';
+                    
+                    if (e.dataTransfer.files.length) {
+                        upload.inputElement.files = e.dataTransfer.files;
+                        handleFileUpload(e.dataTransfer.files, upload.listElement, key === 'additionalDocs');
+                    }
+                });
+            });
+            
+            function handleFileUpload(files, listElement, multiple = false) {
+                if (!multiple) {
+                    listElement.innerHTML = '';
+                }
+                
+                for (let file of files) {
+                    if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                        alert(`File ${file.name} is too large. Maximum size is 10MB.`);
+                        continue;
+                    }
+                    
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <span>${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>
+                        <span class="file-remove" onclick="this.parentElement.remove()">
+                            <i class="fas fa-times"></i>
+                        </span>
+                    `;
+                    listElement.appendChild(fileItem);
+                }
+            }
+            
+            // Password strength indicator
+            const passwordInput = document.getElementById('manufacturerPassword');
+            const passwordStrength = document.querySelector('.password-strength');
+            
+            if (passwordInput && passwordStrength) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    let strength = 0;
+                    let message = "";
+                    let color = "";
+                    
+                    if (password.length === 0) {
+                        message = "";
+                    } else if (password.length < 6) {
+                        message = "Weak";
+                        color = "#dc3545";
+                    } else if (password.length < 8) {
+                        message = "Fair";
+                        color = "#ffc107";
+                    } else if (password.length < 10) {
+                        message = "Good";
+                        color = "#28a745";
+                    } else {
+                        const hasUpper = /[A-Z]/.test(password);
+                        const hasLower = /[a-z]/.test(password);
+                        const hasNumbers = /\d/.test(password);
+                        const hasSpecial = /[^A-Za-z0-9]/.test(password);
+                        
+                        const complexity = [hasUpper, hasLower, hasNumbers, hasSpecial].filter(Boolean).length;
+                        
+                        if (complexity >= 3) {
+                            message = "Strong";
+                            color = "#20c997";
+                        } else {
+                            message = "Good";
+                            color = "#28a745";
+                        }
+                    }
+                    
+                    passwordStrength.textContent = message;
+                    passwordStrength.style.color = color;
+                });
+            }
+            
+            // Form submission
+            const form = document.getElementById('manufacturerRegistrationForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validation
+                const password = document.getElementById('manufacturerPassword').value;
+                const confirmPassword = document.getElementById('manufacturerConfirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                if (!categoriesInput.value) {
+                    alert('Please select at least one manufacturing category');
+                    return;
+                }
+                
+                const regCertificate = document.getElementById('regCertificate');
+                const nationalId = document.getElementById('nationalId');
+                
+                if (!regCertificate.files.length) {
+                    alert('Please upload business registration certificate');
+                    return;
+                }
+                
+                if (!nationalId.files.length) {
+                    alert('Please upload national ID');
+                    return;
+                }
+                
+                // In real app, submit to server
+                console.log('Manufacturer registration:', {
+                    businessName: document.getElementById('manufacturerName').value,
+                    regNumber: document.getElementById('manufacturerRegNumber').value,
+                    categories: categoriesInput.value
+                });
+                
+                // Show success modal
+                document.getElementById('successModal').style.display = 'flex';
+            });
+            
+            // Save draft
+            document.getElementById('saveManufacturerDraft').addEventListener('click', function() {
+                alert('Draft saved! You can continue registration later.');
+            });
+            
+            // Modal close
+            document.querySelector('.modal-close').addEventListener('click', function() {
+                document.getElementById('successModal').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

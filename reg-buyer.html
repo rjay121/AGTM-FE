@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as Buyer - AGTM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Buyer Specific Styles */
+        .business-section {
+            display: none;
+        }
+        
+        .purchase-frequency {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .frequency-option {
+            border: 2px solid var(--color-beige);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .frequency-option:hover {
+            border-color: var(--color-gold);
+            background-color: var(--color-light-gray);
+        }
+        
+        .frequency-option.selected {
+            border-color: var(--color-gold);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+        
+        .interest-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .interest-tag {
+            background-color: var(--color-light-gray);
+            border: 1px solid var(--color-beige);
+            border-radius: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .interest-tag.selected {
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            border-color: var(--color-gold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-globe-africa" style="color: var(--color-gold); font-size: 2rem"></i>
+                    <div class="logo-text">AG<span>TM</span></div>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="manufacturer.html">Manufacturer</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn">Register</a>
+                    <a href="index.html#cart" style="position: relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" style="display: none">0</span>
+                    </a>
+                </div>
+
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Registration Hero -->
+    <section class="hero" style="background: linear-gradient(135deg, var(--color-deep-brown), var(--color-medium-brown)); padding: var(--spacing-xl) 0;">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Register as a Buyer</h1>
+                <p>Join AGTM to source quality products directly from manufacturers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="categories" style="padding: var(--spacing-xl) 0; background-color: var(--color-light-gray);">
+        <div class="container">
+            <div class="registration-container" style="max-width: 800px; margin: 0 auto;">
+                <div class="registration-steps" style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-xl); position: relative;">
+                    <div class="step" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number" style="width: 40px; height: 40px; background-color: var(--color-gold); color: var(--color-charcoal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto var(--spacing-sm);">
+                            1
+                        </div>
+                        <div class="step-label" style="font-weight: 600;">Personal Info</div>
+                    </div>
+                    <div class="step" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number" style="width: 40px; height: 40px; background-color: var(--color-beige); color: var(--color-deep-brown); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto var(--spacing-sm);">
+                            2
+                        </div>
+                        <div class="step-label" style="font-weight: 600;">Buying Profile</div>
+                    </div>
+                    <div class="step" style="flex: 1; text-align: center; position: relative;">
+                        <div class="step-number" style="width: 40px; height: 40px; background-color: var(--color-beige); color: var(--color-deep-brown); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin: 0 auto var(--spacing-sm);">
+                            3
+                        </div>
+                        <div class="step-label" style="font-weight: 600;">Verification</div>
+                    </div>
+                    <div style="position: absolute; top: 20px; left: 50px; right: 50px; height: 2px; background-color: var(--color-beige); z-index: -1;"></div>
+                </div>
+
+                <div class="registration-form-container" style="background-color: var(--color-white); border-radius: var(--radius-lg); padding: var(--spacing-xl); box-shadow: var(--shadow-md);">
+                    <h2 style="text-align: center; margin-bottom: var(--spacing-xl);">Buyer Registration</h2>
+                    
+                    <form id="buyerRegistrationForm">
+                        <!-- Personal Information -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Personal Information
+                            </h3>
+                            
+                            <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Full Name *</label>
+                                    <input type="text" id="buyerName" class="search-input" required style="width: 100%;">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Email Address *</label>
+                                    <input type="email" id="buyerEmail" class="search-input" required style="width: 100%;">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Phone Number *</label>
+                                    <input type="tel" id="buyerPhone" class="search-input" required style="width: 100%;" placeholder="+234">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Country *</label>
+                                    <select id="buyerCountry" class="search-input" required style="width: 100%;">
+                                        <option value="">Select Country</option>
+                                        <option value="nigeria">Nigeria</option>
+                                        <option value="ghana">Ghana</option>
+                                        <option value="south_africa">South Africa</option>
+                                        <option value="kenya">Kenya</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Password *</label>
+                                    <input type="password" id="buyerPassword" class="search-input" required style="width: 100%;">
+                                    <div class="password-strength" style="margin-top: var(--spacing-xs); font-size: 0.8rem; color: var(--color-gray);"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Confirm Password *</label>
+                                    <input type="password" id="buyerConfirmPassword" class="search-input" required style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buying Profile -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Buying Profile
+                            </h3>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">What type of buyer are you? *</label>
+                                <select id="buyerType" class="search-input" required style="width: 100%;">
+                                    <option value="">Select Buyer Type</option>
+                                    <option value="retailer">Retailer</option>
+                                    <option value="wholesaler">Wholesaler</option>
+                                    <option value="distributor">Distributor</option>
+                                    <option value="individual">Individual Buyer</option>
+                                    <option value="corporate">Corporate Buyer</option>
+                                    <option value="export">Export Buyer</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Estimated Monthly Purchase Volume *</label>
+                                <select id="purchaseVolume" class="search-input" required style="width: 100%;">
+                                    <option value="">Select Volume</option>
+                                    <option value="under_10k">Under ₦10,000</option>
+                                    <option value="10k_50k">₦10,000 - ₦50,000</option>
+                                    <option value="50k_200k">₦50,000 - ₦200,000</option>
+                                    <option value="200k_500k">₦200,000 - ₦500,000</option>
+                                    <option value="500k_1m">₦500,000 - ₦1,000,000</option>
+                                    <option value="over_1m">Over ₦1,000,000</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Purchase Frequency *</label>
+                                <div class="purchase-frequency">
+                                    <div class="frequency-option" data-value="daily">Daily</div>
+                                    <div class="frequency-option" data-value="weekly">Weekly</div>
+                                    <div class="frequency-option" data-value="monthly">Monthly</div>
+                                    <div class="frequency-option" data-value="quarterly">Quarterly</div>
+                                    <div class="frequency-option" data-value="seasonal">Seasonal</div>
+                                </div>
+                                <input type="hidden" id="purchaseFrequency" required>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">What are you interested in buying? *</label>
+                                <div class="interest-tags">
+                                    <div class="interest-tag" data-value="footwear">Footwear</div>
+                                    <div class="interest-tag" data-value="textiles">Textiles & Fabrics</div>
+                                    <div class="interest-tag" data-value="leather">Leather Goods</div>
+                                    <div class="interest-tag" data-value="garments">Garments</div>
+                                    <div class="interest-tag" data-value="accessories">Accessories</div>
+                                    <div class="interest-tag" data-value="raw_materials">Raw Materials</div>
+                                    <div class="interest-tag" data-value="electronics">Electronics</div>
+                                    <div class="interest-tag" data-value="home_goods">Home Goods</div>
+                                </div>
+                                <input type="hidden" id="interests" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Additional Requirements</label>
+                                <textarea id="buyerRequirements" class="search-input" style="width: 100%; height: 100px; resize: vertical;" placeholder="Any specific requirements, certifications needed, or special requests..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Business Information (Optional for Individual Buyers) -->
+                        <div class="form-section business-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Business Information (Optional)
+                            </h3>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Business Name</label>
+                                <input type="text" id="buyerBusinessName" class="search-input" style="width: 100%;">
+                            </div>
+                            
+                            <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Business Registration Number</label>
+                                    <input type="text" id="buyerRegNumber" class="search-input" style="width: 100%;">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: var(--spacing-xs); font-weight: 600;">Website</label>
+                                    <input type="url" id="buyerWebsite" class="search-input" style="width: 100%;" placeholder="https://">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--color-deep-brown); border-bottom: 2px solid var(--color-beige); padding-bottom: var(--spacing-sm);">
+                                Terms & Conditions
+                            </h3>
+                            
+                            <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                <div style="background-color: var(--color-light-gray); padding: var(--spacing-md); border-radius: var(--radius-md); max-height: 150px; overflow-y: auto; margin-bottom: var(--spacing-md);">
+                                    <p><strong>AGTM Buyer Terms & Conditions</strong></p>
+                                    <p>1. You agree to use AGTM for legitimate business purposes only.</p>
+                                    <p>2. All transactions must comply with local and international trade laws.</p>
+                                    <p>3. AGTM provides a platform but is not party to transactions.</p>
+                                    <p>4. You are responsible for verifying product quality and supplier credibility.</p>
+                                    <p>5. AGTM may share your requirements with verified suppliers.</p>
+                                </div>
+                                
+                                <div class="form-check" style="display: flex; align-items: flex-start; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+                                    <input type="checkbox" id="buyerTerms" required style="margin-top: 4px;">
+                                    <label for="buyerTerms" style="font-size: 0.9rem;">I agree to the AGTM Buyer Terms & Conditions *</label>
+                                </div>
+                                
+                                <div class="form-check" style="display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                                    <input type="checkbox" id="buyerNewsletter">
+                                    <label for="buyerNewsletter" style="font-size: 0.9rem;">Subscribe to receive product updates and deals</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-md);">
+                            <a href="register.html" class="btn btn-outline">
+                                <i class="fas fa-arrow-left"></i> Back to Account Types
+                            </a>
+                            
+                            <div style="display: flex; gap: var(--spacing-md);">
+                                <button type="button" id="saveBuyerDraft" class="btn btn-outline">
+                                    Save as Draft
+                                </button>
+                                <button type="submit" class="btn">
+                                    Create Buyer Account <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="login-link" style="text-align: center; margin-top: var(--spacing-xl);">
+                    <p>Already have an account? <a href="login.html" style="color: var(--color-gold); font-weight: 600;">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyer Benefits -->
+    <section class="featured-suppliers" style="padding: var(--spacing-xl) 0;">
+        <div class="container">
+            <h2 class="section-title">Benefits for Buyers</h2>
+            
+            <div class="suppliers-grid">
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-tag" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>Wholesale Prices</h3>
+                    <p>Get factory-direct prices without middlemen</p>
+                </div>
+                
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-search" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>Product Discovery</h3>
+                    <p>Find verified manufacturers and their products</p>
+                </div>
+                
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-file-invoice-dollar" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>RFQ Feature</h3>
+                    <p>Request quotations from multiple suppliers</p>
+                </div>
+                
+                <div class="supplier-card">
+                    <div class="supplier-avatar" style="background-color: var(--color-light-gray);">
+                        <i class="fas fa-shipping-fast" style="color: var(--color-gold);"></i>
+                    </div>
+                    <h3>Logistics Support</h3>
+                    <p>Get assistance with shipping and delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">AGTM</div>
+                    <p>Aba Global Trade Marketplace connects Nigerian manufacturers with global buyers and suppliers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="suppliers.html">Suppliers</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="#forgot-password">Forgot Password</a></li>
+                        <li><a href="#account-help">Account Help</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aba Global Trade Marketplace (AGTM). All rights reserved.</p>
+                <p style="font-size: 0.9rem; margin-top: var(--spacing-xs); color: var(--color-gray);">
+                    Connecting Aba to the World | Made in Nigeria
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div style="text-align: center; padding: var(--spacing-lg);">
+                <div style="width: 80px; height: 80px; background-color: var(--color-gold); color: var(--color-charcoal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto var(--spacing-lg);">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2>Buyer Account Created!</h2>
+                <p style="margin-bottom: var(--spacing-lg);">
+                    Your buyer account has been created successfully. You can now start sourcing products.
+                </p>
+                <div style="display: flex; gap: var(--spacing-md); justify-content: center;">
+                    <a href="login.html" class="btn">Go to Login</a>
+                    <a href="products.html" class="btn btn-outline">Browse Products</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show/hide business section based on buyer type
+            const buyerType = document.getElementById('buyerType');
+            const businessSection = document.querySelector('.business-section');
+            
+            buyerType.addEventListener('change', function() {
+                if (this.value === 'individual') {
+                    businessSection.style.display = 'none';
+                } else {
+                    businessSection.style.display = 'block';
+                }
+            });
+            
+            // Purchase frequency selection
+            const frequencyOptions = document.querySelectorAll('.frequency-option');
+            const frequencyInput = document.getElementById('purchaseFrequency');
+            
+            frequencyOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    frequencyOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    frequencyInput.value = this.dataset.value;
+                });
+            });
+            
+            // Interest tags selection
+            const interestTags = document.querySelectorAll('.interest-tag');
+            const interestsInput = document.getElementById('interests');
+            let selectedInterests = [];
+            
+            interestTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    const value = this.dataset.value;
+                    
+                    if (this.classList.contains('selected')) {
+                        selectedInterests.push(value);
+                    } else {
+                        selectedInterests = selectedInterests.filter(item => item !== value);
+                    }
+                    
+                    interestsInput.value = selectedInterests.join(',');
+                });
+            });
+            
+            // Password strength indicator
+            const passwordInput = document.getElementById('buyerPassword');
+            const passwordStrength = document.querySelector('.password-strength');
+            
+            if (passwordInput && passwordStrength) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    let strength = 0;
+                    let message = "";
+                    let color = "";
+                    
+                    if (password.length === 0) {
+                        message = "";
+                    } else if (password.length < 6) {
+                        message = "Weak";
+                        color = "#dc3545";
+                    } else if (password.length < 8) {
+                        message = "Fair";
+                        color = "#ffc107";
+                    } else if (password.length < 10) {
+                        message = "Good";
+                        color = "#28a745";
+                    } else {
+                        const hasUpper = /[A-Z]/.test(password);
+                        const hasLower = /[a-z]/.test(password);
+                        const hasNumbers = /\d/.test(password);
+                        const hasSpecial = /[^A-Za-z0-9]/.test(password);
+                        
+                        const complexity = [hasUpper, hasLower, hasNumbers, hasSpecial].filter(Boolean).length;
+                        
+                        if (complexity >= 3) {
+                            message = "Strong";
+                            color = "#20c997";
+                        } else {
+                            message = "Good";
+                            color = "#28a745";
+                        }
+                    }
+                    
+                    passwordStrength.textContent = message;
+                    passwordStrength.style.color = color;
+                });
+            }
+            
+            // Form submission
+            const form = document.getElementById('buyerRegistrationForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validation
+                const password = document.getElementById('buyerPassword').value;
+                const confirmPassword = document.getElementById('buyerConfirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                if (!frequencyInput.value) {
+                    alert('Please select purchase frequency');
+                    return;
+                }
+                
+                if (!interestsInput.value) {
+                    alert('Please select at least one interest');
+                    return;
+                }
+                
+                // In real app, submit to server
+                console.log('Buyer registration:', {
+                    name: document.getElementById('buyerName').value,
+                    email: document.getElementById('buyerEmail').value,
+                    buyerType: document.getElementById('buyerType').value,
+                    interests: interestsInput.value
+                });
+                
+                // Show success modal
+                document.getElementById('successModal').style.display = 'flex';
+            });
+            
+            // Save draft
+            document.getElementById('saveBuyerDraft').addEventListener('click', function() {
+                alert('Draft saved! You can continue registration later.');
+            });
+            
+            // Modal close
+            document.querySelector('.modal-close').addEventListener('click', function() {
+                document.getElementById('successModal').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

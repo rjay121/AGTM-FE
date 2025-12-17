@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Aba Global Trade Marketplace</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header class="header">
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i
+              class="fas fa-globe-africa"
+              style="color: var(--color-gold); font-size: 2rem"
+            ></i>
+            <div class="logo-text">AG<span>TM</span></div>
+          </div>
+
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="manufacturer.html">Manufacturer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="logistics.html">Logistics</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+
+          <div class="auth-buttons">
+            <a href="login.html" class="btn">Login</a>
+            <a href="register.html" class="btn btn-outline">Register</a>
+            <a href="index.html#cart" style="position: relative">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cartCount" style="display: none">0</span>
+            </a>
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              aria-label="Toggle theme"
+            >
+              🌙
+            </button>
+          </div>
+
+          <button class="mobile-menu-btn">☰</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Login Hero -->
+    <section
+      class="hero"
+      style="
+        background: linear-gradient(
+          135deg,
+          var(--color-medium-brown),
+          var(--color-deep-brown)
+        );
+        padding: var(--spacing-xl) 0;
+      "
+    >
+      <div class="container">
+        <div class="hero-content">
+          <h1>Welcome to AGTM</h1>
+          <p>
+            Login to your account to manage your business, products, and orders
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Section -->
+    <section
+      class="categories"
+      style="
+        padding: var(--spacing-xl) 0;
+        background-color: var(--color-light-gray);
+        min-height: 60vh;
+      "
+    >
+      <div class="container">
+        <div class="login-container" style="max-width: 500px; margin: 0 auto">
+          <div
+            class="login-card"
+            style="
+              background-color: var(--color-white);
+              border-radius: var(--radius-lg);
+              padding: var(--spacing-xl);
+              box-shadow: var(--shadow-md);
+            "
+          >
+            <h2
+              style="
+                text-align: center;
+                margin-bottom: var(--spacing-xl);
+                color: var(--color-deep-brown);
+              "
+            >
+              Login to Your Account
+            </h2>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+              <div class="form-group" style="margin-bottom: var(--spacing-lg)">
+                <label
+                  for="loginEmail"
+                  style="
+                    display: block;
+                    margin-bottom: var(--spacing-xs);
+                    font-weight: 600;
+                  "
+                  >Email Address *</label
+                >
+                <div style="position: relative">
+                  <input
+                    type="email"
+                    id="loginEmail"
+                    class="search-input"
+                    required
+                    style="width: 100%; padding-left: 40px"
+                  />
+                  <i
+                    class="fas fa-envelope"
+                    style="
+                      position: absolute;
+                      left: 15px;
+                      top: 50%;
+                      transform: translateY(-50%);
+                      color: var(--color-gray);
+                    "
+                  ></i>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: var(--spacing-lg)">
+                <label
+                  for="loginPassword"
+                  style="
+                    display: block;
+                    margin-bottom: var(--spacing-xs);
+                    font-weight: 600;
+                  "
+                  >Password *</label
+                >
+                <div style="position: relative">
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    class="search-input"
+                    required
+                    style="width: 100%; padding-left: 40px; padding-right: 40px"
+                  />
+                  <i
+                    class="fas fa-lock"
+                    style="
+                      position: absolute;
+                      left: 15px;
+                      top: 50%;
+                      transform: translateY(-50%);
+                      color: var(--color-gray);
+                    "
+                  ></i>
+                  <button
+                    type="button"
+                    id="togglePassword"
+                    style="
+                      position: absolute;
+                      right: 15px;
+                      top: 50%;
+                      transform: translateY(-50%);
+                      background: none;
+                      border: none;
+                      color: var(--color-gray);
+                      cursor: pointer;
+                    "
+                  >
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: var(--spacing-lg);
+                  flex-wrap: wrap;
+                  gap: var(--spacing-sm);
+                "
+              >
+                <div
+                  class="form-check"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: var(--spacing-sm);
+                  "
+                >
+                  <input type="checkbox" id="rememberMe" />
+                  <label for="rememberMe" style="font-size: 0.9rem"
+                    >Remember me</label
+                  >
+                </div>
+
+                <a
+                  href="#forgot-password"
+                  style="
+                    color: var(--color-gold);
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                  "
+                  >Forgot Password?</a
+                >
+              </div>
+
+              <button
+                type="submit"
+                class="btn"
+                style="width: 100%; margin-bottom: var(--spacing-lg)"
+              >
+                <i class="fas fa-sign-in-alt"></i> Login
+              </button>
+
+              <div
+                style="
+                  text-align: center;
+                  margin-bottom: var(--spacing-lg);
+                  position: relative;
+                "
+              >
+                <span
+                  style="
+                    background-color: var(--color-white);
+                    padding: 0 var(--spacing-sm);
+                    color: var(--color-gray);
+                  "
+                  >Or login with</span
+                >
+                <div
+                  style="
+                    position: absolute;
+                    top: 50%;
+                    left: 0;
+                    right: 0;
+                    height: 1px;
+                    background-color: var(--color-beige);
+                    z-index: -1;
+                  "
+                ></div>
+              </div>
+
+              <div
+                class="social-login"
+                style="
+                  display: flex;
+                  gap: var(--spacing-md);
+                  margin-bottom: var(--spacing-xl);
+                "
+              >
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  style="
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: var(--spacing-sm);
+                  "
+                >
+                  <i class="fab fa-google" style="color: #db4437"></i>
+                  <span>Google</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  style="
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: var(--spacing-sm);
+                  "
+                >
+                  <i class="fab fa-linkedin" style="color: #0077b5"></i>
+                  <span>LinkedIn</span>
+                </button>
+              </div>
+
+              <div style="text-align: center">
+                <p style="margin-bottom: var(--spacing-sm)">
+                  Don't have an account?
+                </p>
+                <a
+                  href="register.html"
+                  class="btn btn-outline"
+                  style="width: 100%"
+                >
+                  <i class="fas fa-user-plus"></i> Create New Account
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- User Type Login Options -->
+          <div class="user-type-login" style="margin-top: var(--spacing-xl)">
+            <h3
+              style="
+                text-align: center;
+                margin-bottom: var(--spacing-lg);
+                color: var(--color-deep-brown);
+              "
+            >
+              Quick Access by User Type
+            </h3>
+
+            <div
+              class="user-type-cards"
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: var(--spacing-md);
+              "
+            >
+              <a
+                href="login.html?type=manufacturer"
+                class="user-type-card"
+                style="
+                  background-color: var(--color-white);
+                  border-radius: var(--radius-md);
+                  padding: var(--spacing-lg);
+                  text-align: center;
+                  text-decoration: none;
+                  box-shadow: var(--shadow-sm);
+                  transition: transform var(--transition-normal);
+                "
+              >
+                <div
+                  class="user-icon"
+                  style="
+                    font-size: 2rem;
+                    color: var(--color-bronze);
+                    margin-bottom: var(--spacing-sm);
+                  "
+                >
+                  <i class="fas fa-industry"></i>
+                </div>
+                <div
+                  class="user-label"
+                  style="font-weight: 600; color: var(--color-deep-brown)"
+                >
+                  Manufacturer
+                </div>
+              </a>
+
+              <a
+                href="login.html?type=supplier"
+                class="user-type-card"
+                style="
+                  background-color: var(--color-white);
+                  border-radius: var(--radius-md);
+                  padding: var(--spacing-lg);
+                  text-align: center;
+                  text-decoration: none;
+                  box-shadow: var(--shadow-sm);
+                  transition: transform var(--transition-normal);
+                "
+              >
+                <div
+                  class="user-icon"
+                  style="
+                    font-size: 2rem;
+                    color: var(--color-bronze);
+                    margin-bottom: var(--spacing-sm);
+                  "
+                >
+                  <i class="fas fa-truck-loading"></i>
+                </div>
+                <div
+                  class="user-label"
+                  style="font-weight: 600; color: var(--color-deep-brown)"
+                >
+                  Supplier
+                </div>
+              </a>
+
+              <a
+                href="login.html?type=buyer"
+                class="user-type-card"
+                style="
+                  background-color: var(--color-white);
+                  border-radius: var(--radius-md);
+                  padding: var(--spacing-lg);
+                  text-align: center;
+                  text-decoration: none;
+                  box-shadow: var(--shadow-sm);
+                  transition: transform var(--transition-normal);
+                "
+              >
+                <div
+                  class="user-icon"
+                  style="
+                    font-size: 2rem;
+                    color: var(--color-bronze);
+                    margin-bottom: var(--spacing-sm);
+                  "
+                >
+                  <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div
+                  class="user-label"
+                  style="font-weight: 600; color: var(--color-deep-brown)"
+                >
+                  Buyer
+                </div>
+              </a>
+
+              <a
+                href="login.html?type=exporter"
+                class="user-type-card"
+                style="
+                  background-color: var(--color-white);
+                  border-radius: var(--radius-md);
+                  padding: var(--spacing-lg);
+                  text-align: center;
+                  text-decoration: none;
+                  box-shadow: var(--shadow-sm);
+                  transition: transform var(--transition-normal);
+                "
+              >
+                <div
+                  class="user-icon"
+                  style="
+                    font-size: 2rem;
+                    color: var(--color-bronze);
+                    margin-bottom: var(--spacing-sm);
+                  "
+                >
+                  <i class="fas fa-plane"></i>
+                </div>
+                <div
+                  class="user-label"
+                  style="font-weight: 600; color: var(--color-deep-brown)"
+                >
+                  Exporter
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="featured-suppliers" style="padding: var(--spacing-xl) 0">
+      <div class="container">
+        <h2 class="section-title">Manage Your Business Efficiently</h2>
+
+        <div class="suppliers-grid">
+          <div class="supplier-card">
+            <div
+              class="supplier-avatar"
+              style="background-color: var(--color-light-gray)"
+            >
+              <i class="fas fa-chart-line" style="color: var(--color-gold)"></i>
+            </div>
+            <h3>Dashboard Analytics</h3>
+            <p>Track your sales, orders, and business performance</p>
+          </div>
+
+          <div class="supplier-card">
+            <div
+              class="supplier-avatar"
+              style="background-color: var(--color-light-gray)"
+            >
+              <i class="fas fa-boxes" style="color: var(--color-gold)"></i>
+            </div>
+            <h3>Inventory Management</h3>
+            <p>Manage your products and stock levels efficiently</p>
+          </div>
+
+          <div class="supplier-card">
+            <div
+              class="supplier-avatar"
+              style="background-color: var(--color-light-gray)"
+            >
+              <i class="fas fa-comments" style="color: var(--color-gold)"></i>
+            </div>
+            <h3>Direct Messaging</h3>
+            <p>Communicate securely with buyers and suppliers</p>
+          </div>
+
+          <div class="supplier-card">
+            <div
+              class="supplier-avatar"
+              style="background-color: var(--color-light-gray)"
+            >
+              <i
+                class="fas fa-file-invoice-dollar"
+                style="color: var(--color-gold)"
+              ></i>
+            </div>
+            <h3>Order Management</h3>
+            <p>Process and track orders from start to finish</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-about">
+            <div class="footer-logo">AGTM</div>
+            <p>
+              Aba Global Trade Marketplace connects Nigerian manufacturers with
+              global buyers and suppliers.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="suppliers.html">Suppliers</a></li>
+              <li><a href="categories.html">Categories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Account</h4>
+            <ul>
+              <li><a href="login.html">Login</a></li>
+              <li><a href="register.html">Register</a></li>
+              <li><a href="#forgot-password">Forgot Password</a></li>
+              <li><a href="#account-help">Account Help</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#help">Help Center</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#terms">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Aba Global Trade Marketplace (AGTM). All rights
+            reserved.
+          </p>
+          <p
+            style="
+              font-size: 0.9rem;
+              margin-top: var(--spacing-xs);
+              color: var(--color-gray);
+            "
+          >
+            Connecting Aba to the World | Made in Nigeria
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2 style="margin-bottom: var(--spacing-lg)">Reset Your Password</h2>
+
+        <form id="forgotPasswordForm">
+          <div class="form-group" style="margin-bottom: var(--spacing-lg)">
+            <label
+              for="resetEmail"
+              style="
+                display: block;
+                margin-bottom: var(--spacing-xs);
+                font-weight: 600;
+              "
+              >Email Address *</label
+            >
+            <input
+              type="email"
+              id="resetEmail"
+              class="search-input"
+              required
+              style="width: 100%"
+            />
+            <p
+              style="
+                font-size: 0.9rem;
+                color: var(--color-gray);
+                margin-top: var(--spacing-xs);
+              "
+            >
+              Enter your email address and we'll send you a link to reset your
+              password.
+            </p>
+          </div>
+
+          <div
+            class="form-actions"
+            style="display: flex; gap: var(--spacing-md)"
+          >
+            <button
+              type="button"
+              class="btn btn-outline"
+              style="flex: 1"
+              onclick="document.querySelector('.modal-close').click();"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn" style="flex: 1">
+              Send Reset Link
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+      // Login Page Specific JavaScript
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize core components
+        new MobileMenu();
+
+        // Toggle password visibility
+        const togglePassword = document.getElementById("togglePassword");
+        const loginPassword = document.getElementById("loginPassword");
+
+        if (togglePassword && loginPassword) {
+          togglePassword.addEventListener("click", function () {
+            const type =
+              loginPassword.getAttribute("type") === "password"
+                ? "text"
+                : "password";
+            loginPassword.setAttribute("type", type);
+
+            // Toggle eye icon
+            const icon = this.querySelector("i");
+            if (type === "text") {
+              icon.classList.remove("fa-eye");
+              icon.classList.add("fa-eye-slash");
+            } else {
+              icon.classList.remove("fa-eye-slash");
+              icon.classList.add("fa-eye");
+            }
+          });
+        }
+
+        // Login form submission
+        const loginForm = document.getElementById("loginForm");
+        if (loginForm) {
+          loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            // Basic validation
+            if (!email || !password) {
+              alert("Please fill in all required fields");
+              return;
+            }
+
+            // In a real application, you would authenticate with server here
+            console.log("Login attempt:", { email: email });
+
+            // For demo purposes, simulate successful login
+            // In a real app, you would redirect to dashboard
+            const isDemoLogin = email.includes("@") && password.length >= 6;
+
+            if (isDemoLogin) {
+              alert("Login successful! Redirecting to dashboard...");
+              // In a real app: window.location.href = 'dashboard.html';
+            } else {
+              alert(
+                "Invalid email or password. For demo, use any valid email and password with 6+ characters."
+              );
+            }
+          });
+        }
+
+        // Forgot password link
+        const forgotPasswordLink = document.querySelector(
+          'a[href="#forgot-password"]'
+        );
+        if (forgotPasswordLink) {
+          forgotPasswordLink.addEventListener("click", function (e) {
+            e.preventDefault();
+            const modal = new Modal("forgotPasswordModal");
+            modal.show();
+          });
+        }
+
+        // Forgot password form submission
+        const forgotPasswordForm =
+          document.getElementById("forgotPasswordForm");
+        if (forgotPasswordForm) {
+          forgotPasswordForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("resetEmail").value;
+
+            if (!email) {
+              alert("Please enter your email address");
+              return;
+            }
+
+            // In a real application, you would send reset link here
+            console.log("Password reset requested for:", email);
+
+            alert("Password reset link sent! Check your email.");
+            document.querySelector(".modal-close").click();
+          });
+        }
+
+        // Social login buttons
+        const socialButtons = document.querySelectorAll(".social-login button");
+        socialButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const provider = this.querySelector("span").textContent;
+            alert(
+              `In a real application, this would redirect to ${provider} authentication`
+            );
+          });
+        });
+
+        // User type cards hover effect
+        const userTypeCards = document.querySelectorAll(".user-type-card");
+        userTypeCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-5px)";
+            this.style.boxShadow = "var(--shadow-md)";
+            this.querySelector(".user-icon").style.color = "var(--color-gold)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0)";
+            this.style.boxShadow = "var(--shadow-sm)";
+            this.querySelector(".user-icon").style.color =
+              "var(--color-bronze)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

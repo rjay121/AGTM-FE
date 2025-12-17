@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Categories - Aba Global Trade Marketplace</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header class="header">
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i
+              class="fas fa-globe-africa"
+              style="color: var(--color-gold); font-size: 2rem"
+            ></i>
+            <div class="logo-text">AG<span>TM</span></div>
+          </div>
+
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="manufacturer.html">Manufacturer</a></li>
+            <li><a href="categories.html" class="active">Categories</a></li>
+            <li><a href="logistics.html">Logistics</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+
+          <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn">Register</a>
+            <a href="index.html#cart" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cartCount">0</span>
+            </a>
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              aria-label="Toggle theme"
+            >
+              🌙
+            </button>
+          </div>
+
+          <button class="mobile-menu-btn">☰</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Categories Hero -->
+    <section
+      class="hero"
+      style="
+        background: linear-gradient(
+          135deg,
+          var(--color-deep-brown),
+          var(--color-medium-brown)
+        );
+      "
+    >
+      <div class="container">
+        <div class="hero-content">
+          <h1>Product Categories</h1>
+          <p>
+            Browse products by category to find exactly what you're looking for
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Overview -->
+    <section
+      class="categories"
+      id="categories-section"
+      style="padding: var(--spacing-xl) 0"
+    >
+      <div class="container">
+        <div
+          class="category-stats"
+          style="
+            display: flex;
+            justify-content: space-around;
+            margin: var(--spacing-lg) 0;
+            padding: var(--spacing-lg);
+            background-color: var(--color-light-gray);
+            border-radius: var(--radius-lg);
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+          "
+        >
+          <div class="stat-box" style="text-align: center">
+            <div
+              class="stat-number"
+              id="totalCategories"
+              style="
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--color-gold);
+              "
+            >
+              8
+            </div>
+            <div class="stat-label" style="color: var(--color-gray)">
+              Categories
+            </div>
+          </div>
+          <div class="stat-box" style="text-align: center">
+            <div
+              class="stat-number"
+              id="totalProducts"
+              style="
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--color-gold);
+              "
+            >
+              1,625
+            </div>
+            <div class="stat-label" style="color: var(--color-gray)">
+              Products
+            </div>
+          </div>
+          <div class="stat-box" style="text-align: center">
+            <div
+              class="stat-number"
+              id="activeSuppliers"
+              style="
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--color-gold);
+              "
+            >
+              50+
+            </div>
+            <div class="stat-label" style="color: var(--color-gray)">
+              Active Suppliers
+            </div>
+          </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: var(--spacing-xl)">
+          All Categories
+        </h2>
+        <div class="categories-grid" id="allCategoriesList">
+          <!-- Categories will be dynamically inserted here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- User Type Categories -->
+    <section
+      class="categories"
+      style="
+        background-color: var(--color-light-gray);
+        padding: var(--spacing-xl) 0;
+      "
+    >
+      <div class="container">
+        <h2 style="text-align: center; margin-bottom: var(--spacing-xl)">
+          Browse by User Type
+        </h2>
+        <div class="categories-grid">
+          <a
+            href="suppliers.html?type=manufacturer"
+            class="category-card"
+            id="manufacturers"
+          >
+            <div class="category-icon">
+              <i class="fas fa-industry"></i>
+            </div>
+            <div class="category-content">
+              <h3>For Manufacturers</h3>
+              <p>
+                Find raw materials, equipment, and packaging supplies to grow
+                your production.
+              </p>
+              <button
+                class="btn btn-outline"
+                style="margin-top: var(--spacing-md)"
+              >
+                Browse Manufacturers
+              </button>
+            </div>
+          </a>
+
+          <a
+            href="suppliers.html?type=supplier"
+            class="category-card"
+            id="suppliers"
+          >
+            <div class="category-icon">
+              <i class="fas fa-truck-loading"></i>
+            </div>
+            <div class="category-content">
+              <h3>For Suppliers</h3>
+              <p>
+                Connect with manufacturers who need your materials and supplies.
+              </p>
+              <button
+                class="btn btn-outline"
+                style="margin-top: var(--spacing-md)"
+              >
+                Browse Suppliers
+              </button>
+            </div>
+          </a>
+
+          <a href="products.html" class="category-card" id="buyers">
+            <div class="category-icon">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="category-content">
+              <h3>For Buyers</h3>
+              <p>
+                Source quality products directly from manufacturers at
+                competitive prices.
+              </p>
+              <button
+                class="btn btn-outline"
+                style="margin-top: var(--spacing-md)"
+              >
+                Browse Products
+              </button>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Products Preview -->
+    <section class="featured-products" style="padding: var(--spacing-xl) 0">
+      <div class="container">
+        <h2 class="section-title">Popular Products by Category</h2>
+        <p
+          class="section-subtitle"
+          style="text-align: center; margin-bottom: var(--spacing-xl)"
+        >
+          See what's trending in each category
+        </p>
+
+        <div class="products-grid" id="popularProducts">
+          <!-- Popular products will be dynamically inserted here -->
+        </div>
+
+        <div style="text-align: center; margin-top: var(--spacing-lg)">
+          <a href="products.html" class="btn">
+            View All Products <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-about">
+            <div class="footer-logo">AGTM</div>
+            <p>
+              Aba Global Trade Marketplace connects Nigerian manufacturers with
+              global buyers and suppliers.
+            </p>
+            <div
+              class="social-links"
+              style="
+                display: flex;
+                gap: var(--spacing-md);
+                margin-top: var(--spacing-md);
+              "
+            >
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Top Categories</h4>
+            <ul id="topCategories">
+              <li>
+                <a href="products.html?category=footwear"
+                  >Footwear
+                  <span style="color: var(--color-gold)">(250)</span></a
+                >
+              </li>
+              <li>
+                <a href="products.html?category=textiles"
+                  >Textiles & Fabrics
+                  <span style="color: var(--color-gold)">(450)</span></a
+                >
+              </li>
+              <li>
+                <a href="products.html?category=leather"
+                  >Leather Goods
+                  <span style="color: var(--color-gold)">(180)</span></a
+                >
+              </li>
+              <li>
+                <a href="products.html?category=furniture"
+                  >Furniture
+                  <span style="color: var(--color-gold)">(120)</span></a
+                >
+              </li>
+              <li>
+                <a href="products.html?category=metal"
+                  >Metal Works
+                  <span style="color: var(--color-gold)">(95)</span></a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="suppliers.html">Suppliers</a></li>
+              <li><a href="categories.html">Categories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#help">Help Center</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#terms">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Aba Global Trade Marketplace (AGTM). All rights
+            reserved.
+          </p>
+          <p
+            style="
+              font-size: 0.9rem;
+              margin-top: var(--spacing-xs);
+              color: var(--color-gray);
+            "
+          >
+            Connecting Aba to the World | Made in Nigeria
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Templates -->
+    <div class="modal" id="loginModal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Login to AGTM</h2>
+        <form id="loginForm">
+          <div style="margin-bottom: var(--spacing-md)">
+            <label
+              for="loginEmail"
+              style="display: block; margin-bottom: var(--spacing-xs)"
+              >Email</label
+            >
+            <input type="email" id="loginEmail" class="search-input" required />
+          </div>
+          <div style="margin-bottom: var(--spacing-md)">
+            <label
+              for="loginPassword"
+              style="display: block; margin-bottom: var(--spacing-xs)"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="loginPassword"
+              class="search-input"
+              required
+            />
+          </div>
+          <button type="submit" class="btn" style="width: 100%">Login</button>
+        </form>
+        <p style="text-align: center; margin-top: var(--spacing-md)">
+          <a href="#forgot-password">Forgot Password?</a> |
+          <a href="#register" onclick="showRegisterModal()">Create Account</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Join AGTM</h2>
+        <p>Select your account type:</p>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+          "
+        >
+          <button
+            class="btn btn-outline"
+            style="
+              height: 100px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <i
+              class="fas fa-industry"
+              style="font-size: 2rem; margin-bottom: var(--spacing-sm)"
+            ></i>
+            Manufacturer
+          </button>
+          <button
+            class="btn btn-outline"
+            style="
+              height: 100px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <i
+              class="fas fa-truck-loading"
+              style="font-size: 2rem; margin-bottom: var(--spacing-sm)"
+            ></i>
+            Supplier
+          </button>
+          <button
+            class="btn btn-outline"
+            style="
+              height: 100px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <i
+              class="fas fa-shopping-bag"
+              style="font-size: 2rem; margin-bottom: var(--spacing-sm)"
+            ></i>
+            Buyer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/categories.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

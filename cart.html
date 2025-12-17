@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Aba Global Trade Marketplace</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-globe-africa"></i>
+                    <div class="logo-text">AG<span>TM</span></div>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="suppliers.html">Suppliers</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn">Register</a>
+                    <a href="cart.html" class="cart-icon active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount">3</span>
+                    </a>
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        🌙
+                    </button>
+                </div>
+
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 2rem 0;">
+        <div class="breadcrumb" style="margin-bottom: 2rem;">
+            <a href="index.html">Home</a> &gt; <span>Shopping Cart</span>
+        </div>
+
+        <h1 style="margin-bottom: 2rem;">Your Shopping Cart</h1>
+
+        <div class="cart-container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <!-- Cart Items Section -->
+            <div class="cart-items">
+                <div class="cart-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2>Items (<span id="itemCount">3</span>)</h2>
+                    <button class="btn btn-outline" id="clearCart">Clear Cart</button>
+                </div>
+
+                <div class="cart-items-list">
+                    <!-- Cart Item 1 -->
+                    <div class="cart-item" style="display: flex; gap: 1.5rem; padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <div class="cart-item-image" style="width: 120px; height: 120px; background-color: #f5f5f5; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-tshirt" style="font-size: 2.5rem; color: #666;"></i>
+                        </div>
+                        <div class="cart-item-details" style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <div>
+                                    <h3 style="margin: 0 0 0.5rem 0;">Premium African Print Fabric</h3>
+                                    <p style="color: #666; margin: 0 0 0.5rem 0;">Category: Textiles & Fabrics</p>
+                                    <div class="supplier-info" style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <i class="fas fa-store" style="color: #888;"></i>
+                                        <span>Supplier: <strong>Aba Textiles Ltd</strong></span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm remove-item">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="quantity-controls" style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <button class="quantity-btn" style="width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 4px; background: white;">-</button>
+                                    <span style="padding: 0 1rem;">2</span>
+                                    <button class="quantity-btn" style="width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 4px; background: white;">+</button>
+                                </div>
+                                
+                                <div class="cart-item-price" style="text-align: right;">
+                                    <div style="font-size: 1.2rem; font-weight: bold; color: #2c3e50;">₦25,000</div>
+                                    <div style="font-size: 0.9rem; color: #666;">₦12,500 per yard</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 2 -->
+                    <div class="cart-item" style="display: flex; gap: 1.5rem; padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <div class="cart-item-image" style="width: 120px; height: 120px; background-color: #f5f5f5; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-shoe-prints" style="font-size: 2.5rem; color: #666;"></i>
+                        </div>
+                        <div class="cart-item-details" style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <div>
+                                    <h3 style="margin: 0 0 0.5rem 0;">Handmade Leather Shoes</h3>
+                                    <p style="color: #666; margin: 0 0 0.5rem 0;">Category: Footwear</p>
+                                    <div class="supplier-info" style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <i class="fas fa-store" style="color: #888;"></i>
+                                        <span>Supplier: <strong>Obi's Leatherworks</strong></span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm remove-item">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="quantity-controls" style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <button class="quantity-btn" style="width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 4px; background: white;">-</button>
+                                    <span style="padding: 0 1rem;">1</span>
+                                    <button class="quantity-btn" style="width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 4px; background: white;">+</button>
+                                </div>
+                                
+                                <div class="cart-item-price" style="text-align: right;">
+                                    <div style="font-size: 1.2rem; font-weight: bold; color: #2c3e50;">₦18,500</div>
+                                    <div style="font-size: 0.9rem; color: #666;">Pair</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 3 -->
+                    <div class="cart-item" style="display: flex; gap: 1.5rem; padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <div class="cart-item-image" style="width: 120px; height: 120px; background-color: #f5f5f5; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-vest" style="font-size: 2.5rem; color: #666;"></i>
+                        </div>
+                        <div class="cart-item-details" style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <div>
+                                    <h3 style="margin: 0 0 0.5rem 0;">Traditional Igbo Attire</h3>
+                                    <p style="color: #666; margin: 0 0 0.5rem 0;">Category: Clothing</p>
+                                    <div class="supplier-info" style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <i class="fas fa-store" style="color: #888;"></i>
+                                        <span>Supplier: <strong>Chinwe Fashion House</strong></span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm remove-item">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="quantity-controls" style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <button class="quantity-btn" style="width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 4px; background: white;">-</button>
+                                    <span style="padding: 0 1rem;">1</span>
+                                    <button class="quantity-btn" style="width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 4px; background: white;">+</button>
+                                </div>
+                                
+                                <div class="cart-item-price" style="text-align: right;">
+                                    <div style="font-size: 1.2rem; font-weight: bold; color: #2c3e50;">₦35,000</div>
+                                    <div style="font-size: 0.9rem; color: #666;">Complete set</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty Cart Message (Hidden by default) -->
+                <div class="empty-cart" style="text-align: center; padding: 3rem; display: none;">
+                    <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add products to your cart to see them here</p>
+                    <a href="products.html" class="btn">Browse Products</a>
+                </div>
+            </div>
+
+            <!-- Order Summary & Payment Methods Section -->
+            <div class="order-summary">
+                <div class="summary-card" style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                    <h3 style="margin-top: 0; margin-bottom: 1.5rem;">Order Summary</h3>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Subtotal (3 items)</span>
+                            <span>₦78,500</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Shipping</span>
+                            <span>₦5,000</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Tax</span>
+                            <span>₦3,925</span>
+                        </div>
+                        <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e0e0e0;">
+                        <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold;">
+                            <span>Total</span>
+                            <span>₦87,425</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods" style="margin: 1.5rem 0; border-top: 1px solid #e0e0e0; padding-top: 1.5rem;">
+                        <h4 style="margin-top: 0; margin-bottom: 1rem;">Payment Method</h4>
+                        
+                        <div class="payment-option" style="margin-bottom: 1rem;">
+                            <input type="radio" id="paystack" name="payment" checked style="margin-right: 0.5rem;">
+                            <label for="paystack" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <div style="width: 40px; height: 24px; background: #5433FF; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">P</div>
+                                Paystack
+                            </label>
+                        </div>
+                        
+                        <div class="payment-option" style="margin-bottom: 1rem;">
+                            <input type="radio" id="flutterwave" name="payment" style="margin-right: 0.5rem;">
+                            <label for="flutterwave" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <div style="width: 40px; height: 24px; background: #F5A623; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">F</div>
+                                Flutterwave
+                            </label>
+                        </div>
+                        
+                        <div class="payment-option" style="margin-bottom: 1rem;">
+                            <input type="radio" id="bankTransfer" name="payment" style="margin-right: 0.5rem;">
+                            <label for="bankTransfer" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <i class="fas fa-university" style="color: #2c3e50;"></i>
+                                Bank Transfer
+                            </label>
+                        </div>
+                        
+                        <div class="payment-option" style="margin-bottom: 1rem;">
+                            <input type="radio" id="cashOnDelivery" name="payment" style="margin-right: 0.5rem;">
+                            <label for="cashOnDelivery" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <i class="fas fa-money-bill-wave" style="color: #27ae60;"></i>
+                                Cash on Delivery
+                            </label>
+                        </div>
+                        
+                        <div class="payment-option">
+                            <input type="radio" id="paypal" name="payment" style="margin-right: 0.5rem;">
+                            <label for="paypal" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <i class="fab fa-paypal" style="color: #003087;"></i>
+                                PayPal
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">
+                        <i class="fas fa-lock"></i> Proceed to Payment
+                    </button>
+                    
+                    <div style="margin-top: 1rem; text-align: center;">
+                        <a href="products.html" class="btn btn-outline" style="width: 100%;">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Payment Security Info -->
+                <div class="payment-security" style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; background: #f8f9fa;">
+                    <h4 style="margin-top: 0; margin-bottom: 0.5rem; color: #2c3e50;">
+                        <i class="fas fa-shield-alt" style="color: #27ae60;"></i> Secure Payment
+                    </h4>
+                    <p style="margin: 0.5rem 0; font-size: 0.9rem;">
+                        <i class="fas fa-lock" style="color: #27ae60;"></i> All payments are encrypted and secure
+                    </p>
+                    <p style="margin: 0.5rem 0; font-size: 0.9rem;">
+                        <i class="fas fa-credit-card" style="color: #3498db;"></i> We never store your card details
+                    </p>
+                    <p style="margin: 0.5rem 0; font-size: 0.9rem;">
+                        <i class="fas fa-exchange-alt" style="color: #e74c3c;"></i> 30-day money-back guarantee
+                    </p>
+                </div>
+
+                <!-- Contact Suppliers Section -->
+                <div class="contact-suppliers" style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.5rem;">
+                    <h3 style="margin-top: 0; margin-bottom: 1.5rem;">Contact Suppliers</h3>
+                    <p style="color: #666; margin-bottom: 1rem;">Need to discuss details with suppliers?</p>
+                    
+                    <div class="supplier-contact-list" style="margin-bottom: 1.5rem;">
+                        <div class="supplier-contact-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; background: #f8f9fa; border-radius: 6px; margin-bottom: 0.5rem;">
+                            <div>
+                                <strong>Aba Textiles Ltd</strong>
+                                <div style="font-size: 0.9rem; color: #666;">2 items in cart</div>
+                            </div>
+                            <button class="btn btn-outline btn-sm contact-supplier-btn" data-supplier="Aba Textiles Ltd">
+                                <i class="fas fa-envelope"></i> Contact
+                            </button>
+                        </div>
+                        
+                        <div class="supplier-contact-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; background: #f8f9fa; border-radius: 6px; margin-bottom: 0.5rem;">
+                            <div>
+                                <strong>Obi's Leatherworks</strong>
+                                <div style="font-size: 0.9rem; color: #666;">1 item in cart</div>
+                            </div>
+                            <button class="btn btn-outline btn-sm contact-supplier-btn" data-supplier="Obi's Leatherworks">
+                                <i class="fas fa-envelope"></i> Contact
+                            </button>
+                        </div>
+                        
+                        <div class="supplier-contact-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; background: #f8f9fa; border-radius: 6px; margin-bottom: 0.5rem;">
+                            <div>
+                                <strong>Chinwe Fashion House</strong>
+                                <div style="font-size: 0.9rem; color: #666;">1 item in cart</div>
+                            </div>
+                            <button class="btn btn-outline btn-sm contact-supplier-btn" data-supplier="Chinwe Fashion House">
+                                <i class="fas fa-envelope"></i> Contact
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline" style="width: 100%;" id="contactAllSuppliers">
+                        <i class="fas fa-comments"></i> Contact All Suppliers
+                    </button>
+                </div>
+
+                <!-- Shipping Information -->
+                <div class="shipping-info" style="margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+                    <h4 style="margin-top: 0; margin-bottom: 0.5rem;"><i class="fas fa-shipping-fast"></i> Shipping Info</h4>
+                    <p style="margin: 0.5rem 0; font-size: 0.9rem;">
+                        <i class="fas fa-check-circle" style="color: #28a745;"></i> Free shipping on orders over ₦100,000
+                    </p>
+                    <p style="margin: 0.5rem 0; font-size: 0.9rem;">
+                        <i class="fas fa-clock" style="color: #ffc107;"></i> Estimated delivery: 3-7 business days
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recently Viewed Products -->
+        <section class="recently-viewed" style="margin-top: 4rem;">
+            <h2 style="margin-bottom: 1.5rem;">Recently Viewed</h2>
+            <div class="products-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
+                <!-- Product Card 1 -->
+                <div class="product-card" style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem; text-align: center;">
+                    <div style="width: 100%; height: 150px; background-color: #f5f5f5; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <i class="fas fa-bag-shopping" style="font-size: 3rem; color: #666;"></i>
+                    </div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Leather Handbags</h4>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">₦15,000</p>
+                    <button class="btn btn-outline btn-sm add-to-cart">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="product-card" style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem; text-align: center;">
+                    <div style="width: 100%; height: 150px; background-color: #f5f5f5; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <i class="fas fa-ring" style="font-size: 3rem; color: #666;"></i>
+                    </div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Beaded Jewelry</h4>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">₦8,500</p>
+                    <button class="btn btn-outline btn-sm add-to-cart">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Supplier Modal -->
+    <div class="modal" id="contactSupplierModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close">&times;</button>
+            <h2 id="modalSupplierName">Contact Supplier</h2>
+            <form id="contactSupplierForm">
+                <div class="form-group">
+                    <label for="contactSubject">Subject</label>
+                    <input type="text" id="contactSubject" class="search-input" placeholder="Regarding order inquiry..." required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" class="search-input" rows="5" placeholder="Type your message here..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Your Email</label>
+                    <input type="email" id="contactEmail" class="search-input" required>
+                </div>
+                <button type="submit" class="btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close">&times;</button>
+            <h2 id="modalPaymentTitle">Complete Payment</h2>
+            <div id="paymentContent">
+                <!-- Payment content will be loaded here based on selection -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">AGTM</div>
+                    <p>
+                        Aba Global Trade Marketplace connects Nigerian manufacturers with global buyers and suppliers. We're building Africa's premier digital trade platform.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="suppliers.html">Suppliers</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>User Types</h4>
+                    <ul>
+                        <li><a href="manufacturer.html">For Manufacturers</a></li>
+                        <li><a href="supplier.html">For Suppliers</a></li>
+                        <li><a href="buyer.html">For Buyers</a></li>
+                        <li><a href="#exporters">For Exporters</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aba Global Trade Marketplace (AGTM). All rights reserved.</p>
+                <p>Connecting Aba to the World | Made in Nigeria</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Remove item buttons
+            const removeButtons = document.querySelectorAll('.remove-item');
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const cartItem = this.closest('.cart-item');
+                    cartItem.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => {
+                        cartItem.remove();
+                        updateCartCount();
+                        checkEmptyCart();
+                        updateOrderSummary();
+                    }, 300);
+                });
+            });
+
+            // Quantity controls
+            const quantityBtns = document.querySelectorAll('.quantity-btn');
+            quantityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const quantitySpan = this.parentElement.querySelector('span');
+                    let quantity = parseInt(quantitySpan.textContent);
+                    
+                    if (this.textContent === '+') {
+                        quantity++;
+                    } else {
+                        if (quantity > 1) {
+                            quantity--;
+                        }
+                    }
+                    quantitySpan.textContent = quantity;
+                    updateCartCount();
+                    updateOrderSummary();
+                });
+            });
+
+            // Clear cart button
+            document.getElementById('clearCart').addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear your cart?')) {
+                    const cartItems = document.querySelectorAll('.cart-item');
+                    cartItems.forEach(item => {
+                        item.style.animation = 'fadeOut 0.3s ease';
+                        setTimeout(() => item.remove(), 300);
+                    });
+                    setTimeout(() => {
+                        updateCartCount();
+                        checkEmptyCart();
+                        updateOrderSummary();
+                    }, 400);
+                }
+            });
+
+            // Proceed to Payment button
+            const proceedToPaymentBtn = document.querySelector('.summary-card .btn');
+            const paymentModal = document.getElementById('paymentModal');
+            const paymentModalClose = paymentModal.querySelector('.modal-close');
+            const paymentContent = document.getElementById('paymentContent');
+
+            proceedToPaymentBtn.addEventListener('click', function() {
+                const selectedPayment = document.querySelector('input[name="payment"]:checked');
+                if (!selectedPayment) {
+                    alert('Please select a payment method');
+                    return;
+                }
+
+                const paymentId = selectedPayment.id;
+                const totalAmount = '₦87,425';
+
+                let paymentHtml = '';
+
+                switch(paymentId) {
+                    case 'paystack':
+                        paymentHtml = `
+                            <h3>Paystack Payment</h3>
+                            <p>You will be redirected to Paystack to complete your payment of <strong>${totalAmount}</strong></p>
+                            <div style="text-align: center; margin: 2rem 0;">
+                                <div style="width: 100px; height: 100px; background: #5433FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: bold;">P</div>
+                            </div>
+                            <button class="btn" id="payWithPaystack" style="width: 100%;">
+                                <i class="fas fa-credit-card"></i> Pay with Paystack
+                            </button>
+                        `;
+                        break;
+                    case 'flutterwave':
+                        paymentHtml = `
+                            <h3>Flutterwave Payment</h3>
+                            <p>You will be redirected to Flutterwave to complete your payment of <strong>${totalAmount}</strong></p>
+                            <div style="text-align: center; margin: 2rem 0;">
+                                <div style="width: 100px; height: 100px; background: #F5A623; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: bold;">F</div>
+                            </div>
+                            <button class="btn" id="payWithFlutterwave" style="width: 100%;">
+                                <i class="fas fa-credit-card"></i> Pay with Flutterwave
+                            </button>
+                        `;
+                        break;
+                    case 'bankTransfer':
+                        paymentHtml = `
+                            <h3>Bank Transfer</h3>
+                            <p>Please transfer <strong>${totalAmount}</strong> to the following account:</p>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 6px; margin: 1rem 0;">
+                                <p><strong>Bank:</strong> Zenith Bank</p>
+                                <p><strong>Account Name:</strong> Aba Global Trade Marketplace</p>
+                                <p><strong>Account Number:</strong> 1234567890</p>
+                                <p><strong>Reference:</strong> AGTM-${Date.now()}</p>
+                            </div>
+                            <p style="color: #666; font-size: 0.9rem;">After making the transfer, please send proof of payment to payments@agtm.com</p>
+                            <button class="btn" id="confirmBankTransfer" style="width: 100%;">
+                                <i class="fas fa-check-circle"></i> I have made the transfer
+                            </button>
+                        `;
+                        break;
+                    case 'cashOnDelivery':
+                        paymentHtml = `
+                            <h3>Cash on Delivery</h3>
+                            <p>Total amount to pay on delivery: <strong>${totalAmount}</strong></p>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 6px; margin: 1rem 0;">
+                                <p><i class="fas fa-info-circle" style="color: #3498db;"></i> Payment will be collected when your order is delivered</p>
+                                <p><i class="fas fa-truck" style="color: #e74c3c;"></i> Delivery usually takes 3-7 business days</p>
+                                <p><i class="fas fa-phone" style="color: #27ae60;"></i> Our delivery agent will call you 30 minutes before arrival</p>
+                            </div>
+                            <button class="btn" id="confirmCashOnDelivery" style="width: 100%;">
+                                <i class="fas fa-check-circle"></i> Confirm Cash on Delivery
+                            </button>
+                        `;
+                        break;
+                    case 'paypal':
+                        paymentHtml = `
+                            <h3>PayPal Payment</h3>
+                            <p>You will be redirected to PayPal to complete your payment of <strong>${totalAmount}</strong></p>
+                            <div style="text-align: center; margin: 2rem 0;">
+                                <i class="fab fa-paypal" style="font-size: 4rem; color: #003087;"></i>
+                            </div>
+                            <button class="btn" id="payWithPaypal" style="width: 100%; background: #003087;">
+                                <i class="fab fa-paypal"></i> Pay with PayPal
+                            </button>
+                        `;
+                        break;
+                }
+
+                paymentContent.innerHTML = paymentHtml;
+                paymentModal.style.display = 'flex';
+            });
+
+            // Payment modal close button
+            paymentModalClose.addEventListener('click', function() {
+                paymentModal.style.display = 'none';
+            });
+
+            // Close payment modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === paymentModal) {
+                    paymentModal.style.display = 'none';
+                }
+            });
+
+            // Contact supplier buttons
+            const contactButtons = document.querySelectorAll('.contact-supplier-btn, #contactAllSuppliers');
+            const contactModal = document.getElementById('contactSupplierModal');
+            const contactModalClose = contactModal.querySelector('.modal-close');
+            const modalSupplierName = document.getElementById('modalSupplierName');
+
+            contactButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.id === 'contactAllSuppliers') {
+                        modalSupplierName.textContent = 'Contact All Suppliers';
+                    } else {
+                        const supplierName = this.getAttribute('data-supplier');
+                        modalSupplierName.textContent = `Contact ${supplierName}`;
+                    }
+                    contactModal.style.display = 'flex';
+                });
+            });
+
+            // Contact modal close button
+            contactModalClose.addEventListener('click', function() {
+                contactModal.style.display = 'none';
+            });
+
+            // Close contact modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === contactModal) {
+                    contactModal.style.display = 'none';
+                }
+            });
+
+            // Contact form submission
+            document.getElementById('contactSupplierForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Message sent successfully! The supplier will contact you soon.');
+                contactModal.style.display = 'none';
+                this.reset();
+            });
+
+            // Add to cart buttons in recently viewed
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Product added to cart!');
+                    // Here you would typically add the product to the cart array
+                });
+            });
+
+            // Update cart count function
+            function updateCartCount() {
+                const items = document.querySelectorAll('.cart-item');
+                const count = items.length;
+                document.getElementById('cartCount').textContent = count;
+                document.getElementById('itemCount').textContent = count;
+                
+                // Update main header cart count as well
+                const mainCartCount = document.querySelector('header .cart-icon #cartCount');
+                if (mainCartCount) {
+                    mainCartCount.textContent = count;
+                }
+            }
+
+            // Update order summary
+            function updateOrderSummary() {
+                // This would calculate totals based on cart items
+                // For now, we'll keep it simple
+                const itemCount = document.querySelectorAll('.cart-item').length;
+                const subtotalElement = document.querySelector('.summary-card .summary-details div:first-child span:last-child');
+                if (subtotalElement) {
+                    subtotalElement.textContent = `₦${(itemCount * 26166).toLocaleString()}`;
+                }
+            }
+
+            // Check if cart is empty
+            function checkEmptyCart() {
+                const items = document.querySelectorAll('.cart-item');
+                const emptyCart = document.querySelector('.empty-cart');
+                const cartItemsList = document.querySelector('.cart-items-list');
+                
+                if (items.length === 0) {
+                    cartItemsList.style.display = 'none';
+                    emptyCart.style.display = 'block';
+                } else {
+                    cartItemsList.style.display = 'block';
+                    emptyCart.style.display = 'none';
+                }
+            }
+
+            // Add CSS animation for fade out
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+                .btn-sm {
+                    padding: 0.3rem 0.8rem;
+                    font-size: 0.9rem;
+                }
+                .payment-option {
+                    display: flex;
+                    align-items: center;
+                    padding: 0.8rem;
+                    border: 1px solid #e0e0e0;
+                    border-radius: 6px;
+                    margin-bottom: 0.5rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                }
+                .payment-option:hover {
+                    border-color: #3498db;
+                    background: #f8f9fa;
+                }
+                .payment-option input[type="radio"]:checked + label {
+                    color: #3498db;
+                    font-weight: bold;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

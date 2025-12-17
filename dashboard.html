@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Dashboard | AGTM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Dashboard Container */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* ===== SIDEBAR STYLES ===== */
+        .dashboard-sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2c1810, #3d2418);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 1000;
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: #d4af37;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo-text span {
+            color: #d4af37;
+        }
+        
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            padding: 5px;
+        }
+        
+        /* User Profile */
+        .user-profile-summary {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #2c1810;
+            flex-shrink: 0;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+        }
+        
+        .user-role {
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        .verification-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .verification-badge.verified {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        /* Navigation Menu */
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .nav-item.active .nav-link {
+            background-color: rgba(212, 175, 55, 0.2);
+            color: #d4af37;
+            border-left: 3px solid #d4af37;
+        }
+        
+        .nav-link i {
+            width: 24px;
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+        
+        .nav-link span {
+            flex: 1;
+        }
+        
+        .badge {
+            background-color: #d4af37;
+            color: #2c1810;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .badge-warning {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .badge-primary {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .badge-danger {
+            background-color: #F44336;
+            color: white;
+        }
+        
+        /* Sidebar Stats */
+        .sidebar-stats {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .stat-item i {
+            font-size: 1.5rem;
+            color: #d4af37;
+        }
+        
+        .stat-item div {
+            flex: 1;
+        }
+        
+        .stat-item small {
+            display: block;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .stat-item h4 {
+            margin: 5px 0 0 0;
+            font-size: 1.2rem;
+        }
+        
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-logout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #F44336;
+            border: 1px solid rgba(244, 67, 54, 0.2);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .btn-logout:hover {
+            background-color: rgba(244, 67, 54, 0.2);
+        }
+        
+        /* ===== MAIN CONTENT AREA ===== */
+        .dashboard-main {
+            flex: 1;
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Top Header */
+        .dashboard-header {
+            background-color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header-left h1 {
+            margin: 0 0 5px 0;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        .welcome-text {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Search Box */
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .search-box input {
+            padding: 10px 15px 10px 45px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            width: 250px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+        }
+        
+        /* User Dropdown */
+        .user-dropdown {
+            position: relative;
+        }
+        
+        .user-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-btn:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c1810;
+        }
+        
+        .user-btn span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .user-btn i.fa-chevron-down {
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        /* Dashboard Content */
+        .dashboard-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background-color: #f5f7fa;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .card-content h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .card-content p {
+            margin: 0 0 5px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .card-change {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .card-change.positive {
+            color: #4CAF50;
+        }
+        
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-header h2 {
+            color: #2c1810;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-header h2 i {
+            color: #d4af37;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            background-color: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #eaeaea;
+            white-space: nowrap;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .status-new {
+            background-color: rgba(33, 150, 243, 0.1);
+            color: #2196F3;
+        }
+        
+        .status-processing {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+        }
+        
+        .status-shipped {
+            background-color: rgba(103, 58, 183, 0.1);
+            color: #673AB7;
+        }
+        
+        .status-completed {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+        
+        .status-pending {
+            background-color: rgba(158, 158, 158, 0.1);
+            color: #9E9E9E;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #d4af37;
+            color: #2c1810;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c19b2d;
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #e0e0e0;
+            color: #666;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f5f5f5;
+            border-color: #ccc;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-action {
+            padding: 6px 12px;
+            background-color: #d4af37;
+            color: #2c1810;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-action:hover {
+            background-color: #c19b2d;
+            transform: translateY(-1px);
+        }
+        
+        /* Message List */
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .message-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-item.unread {
+            border-left: 4px solid #d4af37;
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+        
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+            flex-shrink: 0;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .message-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        .message-preview {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        
+        .message-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .message-tag {
+            padding: 3px 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #666;
+        }
+        
+        /* Charts */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .chart-period {
+            padding: 8px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 0.9rem;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .chart-canvas {
+            height: 250px;
+            position: relative;
+        }
+        
+        /* Order Tracking */
+        .tracking-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .tracking-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .tracking-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .tracking-step.active .step-icon {
+            background-color: #d4af37;
+            color: white;
+        }
+        
+        .tracking-step.completed .step-icon {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+        
+        .step-date {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ddd;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .product-stock {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .stock-in {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+        
+        .stock-low {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+        }
+        
+        .stock-out {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #F44336;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .quick-action-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .quick-action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: #d4af37;
+        }
+        
+        .quick-action-icon {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+        
+        .quick-action-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .quick-action-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #999;
+            margin-bottom: 25px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .dashboard-main {
+                margin-left: 0;
+            }
+            
+            .sidebar-toggle {
+                display: block;
+            }
+            
+            .tracking-steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .tracking-steps::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .dashboard-content {
+                padding: 20px;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-sidebar {
+                width: 100%;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-globe-africa"></i>
+                    <div class="logo-text">AG<span>TM</span></div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- User Profile Summary -->
+            <div class="user-profile-summary">
+                <div class="profile-avatar">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>Unity Footwear Ltd.</h4>
+                    <p class="user-role">Manufacturer</p>
+                    <div class="verification-badge verified">
+                        <i class="fas fa-badge-check"></i> Verified
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-section="dashboard">
+                        <a href="#dashboard" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="products">
+                        <a href="#products" class="nav-link">
+                            <i class="fas fa-boxes"></i>
+                            <span>My Products</span>
+                            <span class="badge">24</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="upload">
+                        <a href="#upload" class="nav-link">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Product</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="orders">
+                        <a href="#orders" class="nav-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                            <span class="badge badge-warning">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="rfqs">
+                        <a href="#rfqs" class="nav-link">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>RFQs</span>
+                            <span class="badge badge-primary">5</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="messages">
+                        <a href="#messages" class="nav-link">
+                            <i class="fas fa-comments"></i>
+                            <span>Messages</span>
+                            <span class="badge badge-danger">2</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="payments">
+                        <a href="#payments" class="nav-link">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="logistics">
+                        <a href="#logistics" class="nav-link">
+                            <i class="fas fa-truck"></i>
+                            <span>Logistics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="analytics">
+                        <a href="#analytics" class="nav-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <a href="#settings" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Quick Stats -->
+            <div class="sidebar-stats">
+                <div class="stat-item">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                        <small>Balance</small>
+                        <h4>₦245,800</h4>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <div>
+                        <small>This Month</small>
+                        <h4>₦1.2M</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logout -->
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <!-- Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p class="welcome-text">Welcome back, Unity Footwear Ltd. 👋</p>
+                </div>
+                <div class="header-right">
+                    <!-- Search -->
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="dashboardSearch" placeholder="Search products, orders...">
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="user-dropdown">
+                        <button class="user-btn">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span>Unity Footwear</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content - All Sections -->
+            <div class="dashboard-content">
+                
+                <!-- ===== DASHBOARD OVERVIEW SECTION ===== -->
+                <div id="dashboard-section" class="content-section active">
+                    <!-- Summary Cards -->
+                    <div class="summary-cards">
+                        <div class="summary-card" data-target="products">
+                            <div class="card-icon" style="background-color: rgba(212, 175, 55, 0.1);">
+                                <i class="fas fa-box" style="color: #d4af37;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>24</h3>
+                                <p>Total Products</p>
+                                <span class="card-change positive">+2 this week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-target="orders">
+                            <div class="card-icon" style="background-color: rgba(33, 150, 243, 0.1);">
+                                <i class="fas fa-shopping-cart" style="color: #2196F3;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>8</h3>
+                                <p>Active Orders</p>
+                                <span class="card-change positive">+3 today</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-target="orders">
+                            <div class="card-icon" style="background-color: rgba(255, 152, 0, 0.1);">
+                                <i class="fas fa-clock" style="color: #FF9800;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>3</h3>
+                                <p>Pending Orders</p>
+                                <span class="card-change">No change</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-target="payments">
+                            <div class="card-icon" style="background-color: rgba(76, 175, 80, 0.1);">
+                                <i class="fas fa-check-circle" style="color: #4CAF50;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>42</h3>
+                                <p>Completed Orders</p>
+                                <span class="card-change positive">+5 this week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-target="rfqs">
+                            <div class="card-icon" style="background-color: rgba(103, 58, 183, 0.1);">
+                                <i class="fas fa-file-invoice-dollar" style="color: #673AB7;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>5</h3>
+                                <p>RFQs Received</p>
+                                <span class="card-change positive">+2 today</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card" data-target="messages">
+                            <div class="card-icon" style="background-color: rgba(233, 30, 99, 0.1);">
+                                <i class="fas fa-envelope" style="color: #E91E63;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>2</h3>
+                                <p>Unread Messages</p>
+                                <span class="card-change">Reply now</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <a href="#upload" class="quick-action-card" data-section="upload">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="quick-action-title">Add New Product</div>
+                            <div class="quick-action-desc">Upload your products with detailed specifications</div>
+                        </a>
+                        
+                        <a href="#orders" class="quick-action-card" data-section="orders">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="quick-action-title">Process Orders</div>
+                            <div class="quick-action-desc">Manage and fulfill customer orders</div>
+                        </a>
+                        
+                        <a href="#rfqs" class="quick-action-card" data-section="rfqs">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <div class="quick-action-title">Respond to RFQs</div>
+                            <div class="quick-action-desc">Quote prices for buyer requests</div>
+                        </a>
+                        
+                        <a href="#analytics" class="quick-action-card" data-section="analytics">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="quick-action-title">View Analytics</div>
+                            <div class="quick-action-desc">Track sales and business performance</div>
+                        </a>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="section-header">
+                        <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Activity</th>
+                                    <th>Details</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>New Order Received</td>
+                                    <td>Order #ORD-7891 from Global Retailers</td>
+                                    <td>10:30 AM</td>
+                                    <td><span class="status-badge status-new">New</span></td>
+                                </tr>
+                                <tr>
+                                    <td>RFQ Received</td>
+                                    <td>Leather Shoes - 500 pairs</td>
+                                    <td>9:45 AM</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Product Approved</td>
+                                    <td>Men's Leather Boots - Premium Grade</td>
+                                    <td>Yesterday</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Payment Received</td>
+                                    <td>₦189,500 for Order #ORD-7890</td>
+                                    <td>Dec 13</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- ===== PRODUCTS SECTION ===== -->
+                <div id="products-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-boxes"></i> My Products</h2>
+                        <button class="btn btn-primary" data-section="upload">
+                            <i class="fas fa-plus"></i> Add New Product
+                        </button>
+                    </div>
+                    
+                    <div class="product-grid">
+                        <!-- Product 1 -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <i class="fas fa-shoe-prints"></i>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Men's Leather Dress Shoes</h3>
+                                <div class="product-meta">
+                                    <span>Category: Footwear</span>
+                                    <span class="product-stock stock-in">In Stock</span>
+                                </div>
+                                <div class="product-meta">
+                                    <span>Price: ₦12,500</span>
+                                    <span>Stock: 150</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-outline btn-sm">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline btn-sm">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                    <button class="btn btn-outline btn-sm">
+                                        <i class="fas fa-chart-line"></i> Stats
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 2 -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Cotton Polo Shirts</h3>
+                                <div class="product-meta">
+                                    <span>Category: Apparel</span>
+                                    <span class="product-stock stock-low">Low Stock</span>
+                                </div>
+                                <div class="product-meta">
+                                    <span>Price: ₦4,800</span>
+                                    <span>Stock: 23</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-outline btn-sm">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline btn-sm">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                    <button class="btn btn-outline btn-sm">
+                                        <i class="fas fa-chart-line"></i> Stats
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ===== UPLOAD PRODUCT SECTION ===== -->
+                <div id="upload-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-upload"></i> Upload New Product</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div style="padding: 40px; text-align: center;">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 4rem; color: #d4af37; margin-bottom: 20px;"></i>
+                            <h3 style="color: #333; margin-bottom: 15px;">Product Upload Interface</h3>
+                            <p style="color: #666; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                                Upload your products with detailed specifications, images, pricing, and inventory information.
+                                This section would include a comprehensive product upload form in a full implementation.
+                            </p>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Start Product Upload
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ===== ORDERS SECTION ===== -->
+                <div id="orders-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Order Management</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-7891</td>
+                                    <td>Global Retailers Inc.</td>
+                                    <td>Today, 10:30 AM</td>
+                                    <td>₦245,800</td>
+                                    <td><span class="status-badge status-new">New</span></td>
+                                    <td>
+                                        <button class="btn-action btn-sm">Process</button>
+                                        <button class="btn btn-outline btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-7890</td>
+                                    <td>Fashion Hub NG</td>
+                                    <td>Yesterday, 3:15 PM</td>
+                                    <td>₦189,500</td>
+                                    <td><span class="status-badge status-processing">Processing</span></td>
+                                    <td>
+                                        <button class="btn-action btn-sm">Update</button>
+                                        <button class="btn btn-outline btn-sm">Track</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-7889</td>
+                                    <td>Export Trading Co.</td>
+                                    <td>Dec 12, 2025</td>
+                                    <td>₦320,000</td>
+                                    <td><span class="status-badge status-shipped">Shipped</span></td>
+                                    <td>
+                                        <button class="btn-action btn-sm">Track</button>
+                                        <button class="btn btn-outline btn-sm">Invoice</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Order Tracking -->
+                    <div class="section-header" style="margin-top: 40px;">
+                        <h2><i class="fas fa-map-marker-alt"></i> Order Tracking</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="tracking-steps">
+                            <div class="tracking-step completed">
+                                <div class="step-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="step-label">Order Placed</div>
+                                <div class="step-date">Dec 10</div>
+                            </div>
+                            
+                            <div class="tracking-step completed">
+                                <div class="step-icon">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <div class="step-label">Processing</div>
+                                <div class="step-date">Dec 11</div>
+                            </div>
+                            
+                            <div class="tracking-step completed">
+                                <div class="step-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="step-label">Packed</div>
+                                <div class="step-date">Dec 12</div>
+                            </div>
+                            
+                            <div class="tracking-step active">
+                                <div class="step-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="step-label">Shipped</div>
+                                <div class="step-date">Dec 13</div>
+                            </div>
+                            
+                            <div class="tracking-step">
+                                <div class="step-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="step-label">Delivered</div>
+                                <div class="step-date">Expected Dec 15</div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <p><strong>Tracking ID:</strong> TRK-78901234</p>
+                            <p><strong>Carrier:</strong> GIG Logistics</p>
+                            <p><strong>Estimated Delivery:</strong> December 15, 2025</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;">
+                                <i class="fas fa-map-marked-alt"></i> View Full Tracking Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ===== RFQs SECTION ===== -->
+                <div id="rfqs-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-file-invoice-dollar"></i> Request for Quotes</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>RFQ ID</th>
+                                    <th>Product</th>
+                                    <th>Buyer</th>
+                                    <th>Quantity</th>
+                                    <th>Received</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#RFQ-5678</td>
+                                    <td>Leather Dress Shoes</td>
+                                    <td>International Buyers Corp.</td>
+                                    <td>500 pairs</td>
+                                    <td>Today, 9:45 AM</td>
+                                    <td><span class="status-badge status-new">New</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">Quote</button>
+                                        <button class="btn btn-outline btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#RFQ-5677</td>
+                                    <td>Canvas Sneakers</td>
+                                    <td>African Retail Network</td>
+                                    <td>1000 units</td>
+                                    <td>Yesterday, 2:30 PM</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">Quote</button>
+                                        <button class="btn btn-outline btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#RFQ-5676</td>
+                                    <td>Sport Shoes</td>
+                                    <td>Sports World Ltd.</td>
+                                    <td>300 pairs</td>
+                                    <td>Dec 11, 2025</td>
+                                    <td><span class="status-badge status-completed">Quoted</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">View Quote</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- ===== MESSAGES SECTION ===== -->
+                <div id="messages-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-comments"></i> Messages</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> New Message
+                        </button>
+                    </div>
+                    
+                    <div class="message-list">
+                        <!-- Message 1 -->
+                        <div class="message-item unread">
+                            <div class="message-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <div class="message-sender">Global Retailers Inc.</div>
+                                    <div class="message-time">10:30 AM</div>
+                                </div>
+                                <div class="message-preview">
+                                    Hi, we're interested in increasing our order for leather shoes. Can you provide a quote for 1000 pairs?
+                                </div>
+                                <div class="message-tags">
+                                    <span class="message-tag">Order Inquiry</span>
+                                    <span class="message-tag">Urgent</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message 2 -->
+                        <div class="message-item unread">
+                            <div class="message-avatar">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <div class="message-sender">Fashion Hub NG</div>
+                                    <div class="message-time">Yesterday, 3:15 PM</div>
+                                </div>
+                                <div class="message-preview">
+                                    Thank you for the quick delivery of our last order. The quality was excellent!
+                                </div>
+                                <div class="message-tags">
+                                    <span class="message-tag">Feedback</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message 3 -->
+                        <div class="message-item">
+                            <div class="message-avatar">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <div class="message-sender">Export Trading Co.</div>
+                                    <div class="message-time">Dec 12, 2025</div>
+                                </div>
+                                <div class="message-preview">
+                                    We need documentation for international shipping. Please send the necessary certificates.
+                                </div>
+                                <div class="message-tags">
+                                    <span class="message-tag">Documentation</span>
+                                    <span class="message-tag">Export</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ===== PAYMENTS SECTION ===== -->
+                <div id="payments-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-credit-card"></i> Payments & Earnings</h2>
+                    </div>
+                    
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <div class="card-icon" style="background-color: rgba(76, 175, 80, 0.1);">
+                                <i class="fas fa-wallet" style="color: #4CAF50;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>₦245,800</h3>
+                                <p>Available Balance</p>
+                                <span class="card-change">Ready to withdraw</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="card-icon" style="background-color: rgba(33, 150, 243, 0.1);">
+                                <i class="fas fa-money-check-alt" style="color: #2196F3;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>₦1.2M</h3>
+                                <p>This Month's Earnings</p>
+                                <span class="card-change positive">+15% from last month</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="card-icon" style="background-color: rgba(255, 152, 0, 0.1);">
+                                <i class="fas fa-clock" style="color: #FF9800;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>₦189,500</h3>
+                                <p>Pending Payments</p>
+                                <span class="card-change">3 orders</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Transaction ID</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dec 13, 2025</td>
+                                    <td>TXN-789012</td>
+                                    <td>Order #ORD-7890 Payment</td>
+                                    <td>₦189,500</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 10, 2025</td>
+                                    <td>TXN-789011</td>
+                                    <td>Order #ORD-7888 Payment</td>
+                                    <td>₦156,300</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 5, 2025</td>
+                                    <td>TXN-789010</td>
+                                    <td>Withdrawal to Bank</td>
+                                    <td>₦500,000</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- ===== LOGISTICS SECTION ===== -->
+                <div id="logistics-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-truck"></i> Logistics & Shipping</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div style="padding: 30px;">
+                            <div style="text-align: center; margin-bottom: 30px;">
+                                <i class="fas fa-shipping-fast" style="font-size: 3rem; color: #d4af37; margin-bottom: 15px;"></i>
+                                <h3 style="color: #333; margin-bottom: 10px;">Shipment Management</h3>
+                                <p style="color: #666;">Manage your shipments, track deliveries, and coordinate with logistics partners.</p>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center;">
+                                    <i class="fas fa-box-open" style="font-size: 2rem; color: #2196F3; margin-bottom: 10px;"></i>
+                                    <h4 style="margin-bottom: 5px;">Active Shipments</h4>
+                                    <p style="font-size: 1.5rem; color: #333; font-weight: bold;">3</p>
+                                </div>
+                                
+                                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center;">
+                                    <i class="fas fa-check-circle" style="font-size: 2rem; color: #4CAF50; margin-bottom: 10px;"></i>
+                                    <h4 style="margin-bottom: 5px;">Delivered This Month</h4>
+                                    <p style="font-size: 1.5rem; color: #333; font-weight: bold;">18</p>
+                                </div>
+                                
+                                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center;">
+                                    <i class="fas fa-clock" style="font-size: 2rem; color: #FF9800; margin-bottom: 10px;"></i>
+                                    <h4 style="margin-bottom: 5px;">In Transit</h4>
+                                    <p style="font-size: 1.5rem; color: #333; font-weight: bold;">2</p>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 30px;">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Create New Shipment
+                                </button>
+                                <button class="btn btn-outline" style="margin-left: 10px;">
+                                    <i class="fas fa-truck-loading"></i> View Logistics Partners
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ===== ANALYTICS SECTION ===== -->
+                <div id="analytics-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-line"></i> Business Analytics</h2>
+                        <select class="chart-period">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option selected>Last 3 months</option>
+                            <option>Last 6 months</option>
+                        </select>
+                    </div>
+                    
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Sales Performance</h3>
+                            </div>
+                            <div class="chart-canvas">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Order Status Distribution</h3>
+                            </div>
+                            <div class="chart-canvas">
+                                <canvas id="ordersChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Top Products</h3>
+                            </div>
+                            <div class="chart-canvas">
+                                <canvas id="productsChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Customer Geography</h3>
+                            </div>
+                            <div class="chart-canvas">
+                                <canvas id="geoChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>This Month</th>
+                                    <th>Last Month</th>
+                                    <th>Change</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Revenue</td>
+                                    <td>₦1,245,800</td>
+                                    <td>₦1,083,400</td>
+                                    <td>+15%</td>
+                                    <td><span class="status-badge status-completed">↑ Increasing</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Orders Processed</td>
+                                    <td>42</td>
+                                    <td>38</td>
+                                    <td>+11%</td>
+                                    <td><span class="status-badge status-completed">↑ Increasing</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Average Order Value</td>
+                                    <td>₦29,662</td>
+                                    <td>₦28,511</td>
+                                    <td>+4%</td>
+                                    <td><span class="status-badge status-completed">↑ Increasing</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Customer Satisfaction</td>
+                                    <td>4.8/5</td>
+                                    <td>4.7/5</td>
+                                    <td>+2%</td>
+                                    <td><span class="status-badge status-completed">↑ Increasing</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- ===== SETTINGS SECTION ===== -->
+                <div id="settings-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cog"></i> Account Settings</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div style="padding: 30px;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                                <!-- Profile Settings -->
+                                <div>
+                                    <h3 style="color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0;">
+                                        <i class="fas fa-user-cog"></i> Profile Settings
+                                    </h3>
+                                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                                        <div>
+                                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Business Name</label>
+                                            <input type="text" value="Unity Footwear Ltd." style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                                        </div>
+                                        <div>
+                                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Contact Email</label>
+                                            <input type="email" value="contact@unityfootwear.com" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                                        </div>
+                                        <div>
+                                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Phone Number</label>
+                                            <input type="tel" value="+234 801 234 5678" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                                        </div>
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Update Profile
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Security Settings -->
+                                <div>
+                                    <h3 style="color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0;">
+                                        <i class="fas fa-shield-alt"></i> Security
+                                    </h3>
+                                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                                        <div>
+                                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Current Password</label>
+                                            <input type="password" placeholder="Enter current password" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                                        </div>
+                                        <div>
+                                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">New Password</label>
+                                            <input type="password" placeholder="Enter new password" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                                        </div>
+                                        <div>
+                                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Confirm New Password</label>
+                                            <input type="password" placeholder="Confirm new password" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                                        </div>
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-key"></i> Change Password
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Notification Settings -->
+                                <div>
+                                    <h3 style="color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0;">
+                                        <i class="fas fa-bell"></i> Notifications
+                                    </h3>
+                                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span>Email Notifications</span>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span>SMS Alerts</span>
+                                            <label class="switch">
+                                                <input type="checkbox">
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span>Order Updates</span>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span>Payment Notifications</span>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- Dashboard JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize all functionality
+            initNavigation();
+            initCharts();
+            initSidebarToggle();
+            initSearch();
+            initEventListeners();
+            
+            console.log('✅ AGTM Dashboard Fully Loaded!');
+            console.log('All navigation links are now functional');
+        });
+        
+        // Initialize Navigation
+        function initNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            const pageTitle = document.getElementById('pageTitle');
+            
+            // Section titles mapping
+            const sectionTitles = {
+                'dashboard': 'Dashboard Overview',
+                'products': 'My Products',
+                'upload': 'Upload New Product',
+                'orders': 'Order Management',
+                'rfqs': 'Request for Quotes',
+                'messages': 'Messages',
+                'payments': 'Payments & Earnings',
+                'logistics': 'Logistics & Shipping',
+                'analytics': 'Business Analytics',
+                'settings': 'Account Settings'
+            };
+            
+            // Handle navigation clicks
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get target section
+                    const targetSection = this.dataset.section;
+                    
+                    // Update active navigation
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(`${targetSection}-section`).classList.add('active');
+                    
+                    // Update page title
+                    pageTitle.textContent = sectionTitles[targetSection];
+                    
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 992) {
+                        document.querySelector('.dashboard-sidebar').classList.remove('active');
+                    }
+                    
+                    console.log(`Navigated to: ${sectionTitles[targetSection]}`);
+                });
+            });
+            
+            // Handle quick action cards
+            const quickActionCards = document.querySelectorAll('.quick-action-card');
+            quickActionCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = this.dataset.section;
+                    
+                    // Find and click the corresponding nav item
+                    const targetNav = document.querySelector(`.nav-item[data-section="${targetSection}"]`);
+                    if (targetNav) {
+                        targetNav.click();
+                    }
+                });
+            });
+            
+            // Handle summary cards
+            const summaryCards = document.querySelectorAll('.summary-card[data-target]');
+            summaryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const targetSection = this.dataset.target;
+                    const targetNav = document.querySelector(`.nav-item[data-section="${targetSection}"]`);
+                    if (targetNav) {
+                        targetNav.click();
+                    }
+                });
+            });
+        }
+        
+        // Initialize Charts
+        function initCharts() {
+            // Sales Chart
+            const salesCtx = document.getElementById('salesChart');
+            if (salesCtx) {
+                new Chart(salesCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                        datasets: [{
+                            label: 'Sales (₦)',
+                            data: [450000, 520000, 480000, 610000, 720000, 680000, 750000],
+                            borderColor: 'rgba(212, 175, 55, 1)',
+                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+            
+            // Orders Chart
+            const ordersCtx = document.getElementById('ordersChart');
+            if (ordersCtx) {
+                new Chart(ordersCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['New', 'Processing', 'Shipped', 'Completed'],
+                        datasets: [{
+                            data: [3, 5, 2, 42],
+                            backgroundColor: [
+                                'rgba(33, 150, 243, 0.8)',
+                                'rgba(255, 152, 0, 0.8)',
+                                'rgba(103, 58, 183, 0.8)',
+                                'rgba(76, 175, 80, 0.8)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }
+            
+            // Products Chart
+            const productsCtx = document.getElementById('productsChart');
+            if (productsCtx) {
+                new Chart(productsCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Leather Shoes', 'Sneakers', 'Boots', 'Sandals', 'Formal Shoes'],
+                        datasets: [{
+                            label: 'Units Sold',
+                            data: [120, 85, 65, 45, 30],
+                            backgroundColor: 'rgba(212, 175, 55, 0.8)',
+                            borderColor: 'rgba(212, 175, 55, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+            
+            // Geography Chart
+            const geoCtx = document.getElementById('geoChart');
+            if (geoCtx) {
+                new Chart(geoCtx.getContext('2d'), {
+                    type: 'polarArea',
+                    data: {
+                        labels: ['Nigeria', 'Ghana', 'South Africa', 'UK', 'USA'],
+                        datasets: [{
+                            data: [65, 15, 10, 5, 5],
+                            backgroundColor: [
+                                'rgba(212, 175, 55, 0.8)',
+                                'rgba(33, 150, 243, 0.8)',
+                                'rgba(76, 175, 80, 0.8)',
+                                'rgba(255, 152, 0, 0.8)',
+                                'rgba(156, 39, 176, 0.8)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Initialize Sidebar Toggle
+        function initSidebarToggle() {
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.querySelector('.dashboard-sidebar');
+            
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                const isMobile = window.innerWidth <= 992;
+                const isClickInsideSidebar = sidebar.contains(event.target);
+                const isClickOnToggle = sidebarToggle && sidebarToggle.contains(event.target);
+                
+                if (isMobile && sidebar.classList.contains('active') && !isClickInsideSidebar && !isClickOnToggle) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        }
+        
+        // Initialize Search
+        function initSearch() {
+            const searchInput = document.getElementById('dashboardSearch');
+            
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const query = this.value.trim();
+                        if (query) {
+                            alert(`Searching for: "${query}" across all sections`);
+                            this.value = '';
+                            
+                            // In a real app, you would filter content based on search
+                            console.log(`Search query: ${query}`);
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Initialize Event Listeners
+        function initEventListeners() {
+            // Logout button
+            const logoutBtn = document.querySelector('.btn-logout');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (confirm('Are you sure you want to logout?')) {
+                        window.location.href = 'login.html';
+                    }
+                });
+            }
+            
+            // Action buttons in tables
+            const actionButtons = document.querySelectorAll('.btn-action');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const actionText = this.textContent;
+                    const row = this.closest('tr');
+                    const orderId = row.querySelector('td:first-child').textContent;
+                    
+                    alert(`Performing "${actionText}" action for ${orderId}`);
+                    
+                    // Simulate action processing
+                    this.textContent = 'Processing...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.textContent = actionText;
+                        this.disabled = false;
+                        
+                        if (actionText === 'Process') {
+                            alert(`${orderId} marked as Processing`);
+                        } else if (actionText === 'Update') {
+                            alert(`${orderId} status updated`);
+                        } else if (actionText === 'Track') {
+                            alert(`Opening tracking details for ${orderId}`);
+                        }
+                    }, 1000);
+                });
+            });
+            
+            // Quote buttons in RFQs
+            const quoteButtons = document.querySelectorAll('.btn-primary:contains("Quote")');
+            quoteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const rfqId = row.querySelector('td:first-child').textContent;
+                    const product = row.querySelector('td:nth-child(2)').textContent;
+                    
+                    alert(`Opening quote form for ${product} (${rfqId})`);
+                });
+            });
+            
+            // Message items
+            const messageItems = document.querySelectorAll('.message-item');
+            messageItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.remove('unread');
+                    const sender = this.querySelector('.message-sender').textContent;
+                    alert(`Opening conversation with ${sender}`);
+                });
+            });
+            
+            // Period selector
+            const periodSelect = document.querySelector('.chart-period');
+            if (periodSelect) {
+                periodSelect.addEventListener('change', function() {
+                    alert(`Loading data for: ${this.value}`);
+                    // In a real app, you would reload chart data based on period
+                });
+            }
+        }
+        
+        // Helper function for contains selector
+        Element.prototype.contains = function(text) {
+            return this.textContent.includes(text);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logistics & Shipping Solutions - AGTM</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Logistics Page Specific Styles - Matching index.html */
+      .logistics-hero {
+        background: linear-gradient(135deg, var(--color-deep-brown), var(--color-bronze));
+        color: var(--color-white);
+        padding: 6rem 0 8rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      /* Full dark brown background */
+      .logistics-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, var(--color-deep-brown), var(--color-bronze));
+      }
+      
+      .logistics-hero .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      
+      .logistics-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--color-white);
+      }
+      
+      .logistics-hero p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        color: var(--color-beige);
+      }
+      
+      /* Stats Section */
+      .logistics-stats {
+        background: var(--color-white);
+        padding: 4rem 0;
+        margin-top: -4rem;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        position: relative;
+        z-index: 2;
+      }
+      
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        text-align: center;
+      }
+      
+      .stat-item {
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        background: var(--color-light-gray);
+        transition: all var(--transition-fast);
+        border: 1px solid var(--color-beige);
+      }
+      
+      .stat-item:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--color-gold);
+      }
+      
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--color-gold);
+        margin-bottom: 0.5rem;
+      }
+      
+      .stat-label {
+        color: var(--color-deep-brown);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 500;
+      }
+      
+      /* Partners Section */
+      .partners-section {
+        padding: 5rem 0;
+        background: var(--color-white);
+      }
+      
+      .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+      
+      .partner-card {
+        background: var(--color-white);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-fast);
+        text-align: center;
+        border: 1px solid var(--color-beige);
+        text-decoration: none;
+        display: block;
+        color: inherit;
+        cursor: pointer;
+        position: relative;
+      }
+      
+      .partner-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--color-gold);
+      }
+      
+      .partner-card::after {
+        content: 'Click to Contact & Book';
+        position: absolute;
+        bottom: -20px;
+        left: 0;
+        right: 0;
+        background: var(--color-gold);
+        color: var(--color-white);
+        padding: 0.5rem;
+        font-size: 0.8rem;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        opacity: 0;
+        transition: opacity var(--transition-fast);
+      }
+      
+      .partner-card:hover::after {
+        opacity: 1;
+      }
+      
+      .partner-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--color-gold), var(--color-bronze));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: var(--color-white);
+        font-size: 2rem;
+      }
+      
+      .partner-card h3 {
+        color: var(--color-deep-brown);
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+      
+      .partner-features {
+        list-style: none;
+        margin: 1.5rem 0;
+        padding: 0;
+      }
+      
+      .partner-features li {
+        padding: 0.5rem 0;
+        color: var(--color-gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      
+      .partner-features i {
+        color: var(--color-gold);
+      }
+      
+      /* International Shipping */
+      .international-section {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--color-light-gray), #e8e1d7);
+      }
+      
+      .shipping-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+      
+      .shipping-card {
+        background: var(--color-white);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-fast);
+        border: 1px solid var(--color-beige);
+      }
+      
+      .shipping-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--color-gold);
+      }
+      
+      .shipping-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .shipping-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, var(--color-gold), var(--color-bronze));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-white);
+        font-size: 1.5rem;
+      }
+      
+      .shipping-header h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-deep-brown);
+      }
+      
+      .shipping-details {
+        list-style: none;
+        padding: 0;
+      }
+      
+      .shipping-details li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--color-beige);
+        display: flex;
+        justify-content: space-between;
+        color: var(--color-gray);
+      }
+      
+      .shipping-details li:last-child {
+        border-bottom: none;
+      }
+      
+      .shipping-details .value {
+        font-weight: 600;
+        color: var(--color-deep-brown);
+      }
+      
+      /* Process Section */
+      .process-section {
+        padding: 5rem 0;
+        background: var(--color-white);
+      }
+      
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+        position: relative;
+      }
+      
+      .process-steps::before {
+        content: '';
+        position: absolute;
+        top: 60px;
+        left: 50px;
+        right: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--color-gold), var(--color-bronze));
+        z-index: 1;
+      }
+      
+      @media (max-width: 768px) {
+        .process-steps::before {
+          display: none;
+        }
+      }
+      
+      .step {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+      
+      .step-number {
+        width: 60px;
+        height: 60px;
+        background: var(--color-white);
+        border: 3px solid var(--color-gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-gold);
+        margin: 0 auto 1rem;
+        box-shadow: 0 5px 15px rgba(187, 148, 105, 0.2);
+      }
+      
+      .step h4 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--color-deep-brown);
+        margin-bottom: 0.5rem;
+      }
+      
+      .step p {
+        color: var(--color-gray);
+        font-size: 0.875rem;
+      }
+      
+      /* Tracking Section */
+      .tracking-section {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--color-deep-brown), var(--color-charcoal));
+        color: var(--color-white);
+      }
+      
+      .tracking-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-lg);
+        padding: 3rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(187, 148, 105, 0.3);
+      }
+      
+      .tracking-form {
+        margin-top: 2rem;
+      }
+      
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--color-beige);
+      }
+      
+      .form-control {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid rgba(187, 148, 105, 0.3);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--color-white);
+        font-size: 1rem;
+      }
+      
+      .form-control::placeholder {
+        color: rgba(245, 240, 230, 0.6);
+      }
+      
+      /* Calculator Section - USING DEEP BROWN COLOR */
+      .calculator-section {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--color-deep-brown), var(--color-charcoal));
+        color: var(--color-white);
+      }
+      
+      .calculator-section .section-title {
+        color: var(--color-white);
+      }
+      
+      .calculator-section .section-subtitle {
+        color: var(--color-beige);
+      }
+      
+      .calculator-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+      
+      .calculator-form {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        border: 1px solid rgba(187, 148, 105, 0.3);
+        backdrop-filter: blur(10px);
+      }
+      
+      .calculator-form label {
+        color: var(--color-beige);
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        display: block;
+      }
+      
+      .calculator-form .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--color-white);
+        border: 1px solid rgba(187, 148, 105, 0.3);
+      }
+      
+      .calculator-form .form-control:focus {
+        border-color: var(--color-gold);
+        outline: none;
+      }
+      
+      .calculator-result {
+        background: linear-gradient(135deg, var(--color-gold), var(--color-bronze));
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        color: var(--color-white);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      
+      .result-value {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      
+      .result-label {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+      
+      /* CTA Section - USING DEEP BROWN COLOR */
+      .logistics-cta {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--color-deep-brown), var(--color-bronze));
+        color: var(--color-white);
+        text-align: center;
+      }
+      
+      .logistics-cta-content {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      
+      .logistics-cta h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      
+      .logistics-cta p {
+        font-size: 1.125rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        color: var(--color-beige);
+      }
+      
+      /* Country List */
+      .country-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        justify-content: center;
+      }
+      
+      .country-tag {
+        padding: 0.5rem 1rem;
+        background: var(--color-white);
+        border: 1px solid var(--color-beige);
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        color: var(--color-gray);
+      }
+      
+      /* Button Styles - Matching index.html */
+      .btn-logistics {
+        background: linear-gradient(135deg, var(--color-gold), var(--color-bronze));
+        color: var(--color-white);
+        padding: 0.75rem 2rem;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        transition: all var(--transition-fast);
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      
+      .btn-logistics:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(187, 148, 105, 0.3);
+        background: linear-gradient(135deg, var(--color-bronze), var(--color-gold));
+      }
+      
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s ease;
+      }
+      
+      .animate-on-scroll.animate {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* Responsive */
+      @media (max-width: 768px) {
+        .logistics-hero h1 {
+          font-size: 2.5rem;
+        }
+        
+        .logistics-hero p {
+          font-size: 1.125rem;
+        }
+        
+        .section-title {
+          font-size: 2rem;
+        }
+        
+        .partner-card::after {
+          font-size: 0.7rem;
+          padding: 0.4rem;
+          bottom: -18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Scroll Progress Bar (Matching index.html) -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header - Matching index.html exactly -->
+    <header class="header">
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i class="fas fa-globe-africa"></i>
+            <div class="logo-text">AG<span>TM</span></div>
+          </div>
+
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="manufacturer.html">Manufacturer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="logistics.html" class="active">Logistics</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+
+          <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn">Register</a>
+            <a href="cart.html" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cartCount">0</span>
+            </a>
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              aria-label="Toggle theme"
+            >
+              🌙
+            </button>
+          </div>
+
+          <button class="mobile-menu-btn">☰</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section - Full dark brown -->
+    <section class="logistics-hero" id="logistics">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="animate-on-scroll">Global Logistics & Shipping Solutions</h1>
+          <p class="animate-on-scroll">From Aba to anywhere in the world. Reliable, secure, and efficient shipping with our network of trusted logistics partners.</p>
+          <div class="animate-on-scroll" style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+            <a href="#tracking" class="btn-logistics">
+              <i class="fas fa-map-marker-alt"></i> Track Shipment
+            </a>
+            <a href="#calculator" class="btn btn-outline" style="background: rgba(255, 255, 255, 0.1); color: var(--color-white); border-color: rgba(245, 240, 230, 0.3);">
+              <i class="fas fa-calculator"></i> Calculate Shipping
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="logistics-stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item animate-on-scroll">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Countries Reached</div>
+          </div>
+          <div class="stat-item animate-on-scroll">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">On-time Delivery</div>
+          </div>
+          <div class="stat-item animate-on-scroll">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Tracking Support</div>
+          </div>
+          <div class="stat-item animate-on-scroll">
+            <div class="stat-number">₦100M</div>
+            <div class="stat-label">Shipment Insurance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logistics Partners - Now linking to separate contact pages -->
+    <section class="partners-section" id="partners">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Trusted Logistics Partners</h2>
+        <p class="section-subtitle animate-on-scroll">Click on any partner to contact and book shipping services directly</p>
+        
+        <div class="partners-grid">
+          <a href="partner-gig.html" class="partner-card animate-on-scroll">
+            <div class="partner-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <h3>GIG Logistics</h3>
+            <p>Nationwide coverage across all 36 states</p>
+            <ul class="partner-features">
+              <li><i class="fas fa-check"></i> 2-4 Days Delivery</li>
+              <li><i class="fas fa-check"></i> Real-time Tracking</li>
+              <li><i class="fas fa-check"></i> Door-to-Door Service</li>
+            </ul>
+          </a>
+          
+          <a href="partner-dhl.html" class="partner-card animate-on-scroll">
+            <div class="partner-icon">
+              <i class="fas fa-shipping-fast"></i>
+            </div>
+            <h3>DHL International</h3>
+            <p>Global shipping to 220+ countries</p>
+            <ul class="partner-features">
+              <li><i class="fas fa-check"></i> 3-5 Days International</li>
+              <li><i class="fas fa-check"></i> Customs Clearance</li>
+              <li><i class="fas fa-check"></i> Express Shipping</li>
+            </ul>
+          </a>
+          
+          <a href="partner-fedex.html" class="partner-card animate-on-scroll">
+            <div class="partner-icon">
+              <i class="fas fa-plane"></i>
+            </div>
+            <h3>FedEx</h3>
+            <p>Premium international shipping</p>
+            <ul class="partner-features">
+              <li><i class="fas fa-check"></i> 2-3 Days Worldwide</li>
+              <li><i class="fas fa-check"></i> Temperature Control</li>
+              <li><i class="fas fa-check"></i> High-value Shipping</li>
+            </ul>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- International Shipping -->
+    <section class="international-section" id="international">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">International Shipping Solutions</h2>
+        <p class="section-subtitle animate-on-scroll">Comprehensive shipping solutions for global trade</p>
+        
+        <div class="shipping-grid">
+          <div class="shipping-card animate-on-scroll">
+            <div class="shipping-header">
+              <div class="shipping-icon">
+                <i class="fas fa-flag-usa"></i>
+              </div>
+              <h3>United States & Canada</h3>
+            </div>
+            <ul class="shipping-details">
+              <li><span>Transit Time:</span><span class="value">5-7 Days</span></li>
+              <li><span>Shipping Cost:</span><span class="value">From ₦25,000</span></li>
+              <li><span>Customs:</span><span class="value">Handled</span></li>
+              <li><span>Tracking:</span><span class="value">Real-time</span></li>
+            </ul>
+          </div>
+          
+          <div class="shipping-card animate-on-scroll">
+            <div class="shipping-header">
+              <div class="shipping-icon">
+                <i class="fas fa-flag-eu"></i>
+              </div>
+              <h3>European Union</h3>
+            </div>
+            <ul class="shipping-details">
+              <li><span>Transit Time:</span><span class="value">6-8 Days</span></li>
+              <li><span>Shipping Cost:</span><span class="value">From ₦22,000</span></li>
+              <li><span>Customs:</span><span class="value">EU VAT Included</span></li>
+              <li><span>Tracking:</span><span class="value">Real-time</span></li>
+            </ul>
+          </div>
+          
+          <div class="shipping-card animate-on-scroll">
+            <div class="shipping-header">
+              <div class="shipping-icon">
+                <i class="fas fa-flag-asia"></i>
+              </div>
+              <h3>Asia & Middle East</h3>
+            </div>
+            <ul class="shipping-details">
+              <li><span>Transit Time:</span><span class="value">7-10 Days</span></li>
+              <li><span>Shipping Cost:</span><span class="value">From ₦20,000</span></li>
+              <li><span>Customs:</span><span class="value">Documentation Support</span></li>
+              <li><span>Tracking:</span><span class="value">Real-time</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div style="margin-top: 3rem; text-align: center;" class="animate-on-scroll">
+          <p style="color: var(--color-deep-brown); font-weight: 600; margin-bottom: 1rem;">Shipping to <strong>100+ countries</strong> worldwide including:</p>
+          <div class="country-list">
+            <span class="country-tag">United Kingdom</span>
+            <span class="country-tag">Germany</span>
+            <span class="country-tag">China</span>
+            <span class="country-tag">South Africa</span>
+            <span class="country-tag">UAE</span>
+            <span class="country-tag">Ghana</span>
+            <span class="country-tag">Kenya</span>
+            <span class="country-tag">Brazil</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipping Process -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">How Shipping Works</h2>
+        <p class="section-subtitle animate-on-scroll">Simple 4-step process for reliable delivery</p>
+        
+        <div class="process-steps">
+          <div class="step animate-on-scroll">
+            <div class="step-number">1</div>
+            <h4>Order Confirmation</h4>
+            <p>Buyer places and pays for order on AGTM platform</p>
+          </div>
+          
+          <div class="step animate-on-scroll">
+            <div class="step-number">2</div>
+            <h4>Logistics Assignment</h4>
+            <p>Supplier selects optimal logistics partner for shipment</p>
+          </div>
+          
+          <div class="step animate-on-scroll">
+            <div class="step-number">3</div>
+            <h4>Shipment Tracking</h4>
+            <p>Real-time tracking available to both buyer and supplier</p>
+          </div>
+          
+          <div class="step animate-on-scroll">
+            <div class="step-number">4</div>
+            <h4>Delivery Confirmation</h4>
+            <p>Order completed upon successful delivery confirmation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipment Tracking -->
+    <section class="tracking-section" id="tracking">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll" style="color: var(--color-white);">Track Your Shipment</h2>
+        <p class="section-subtitle animate-on-scroll" style="color: var(--color-beige);">Enter your tracking number to get real-time updates</p>
+        
+        <div class="tracking-container animate-on-scroll">
+          <form class="tracking-form" id="trackingForm">
+            <div class="form-group">
+              <label>Tracking Number</label>
+              <input type="text" class="form-control" placeholder="Enter tracking number (e.g., GL-78452369)" required>
+            </div>
+            
+            <div class="form-group">
+              <label>Email Address (Optional)</label>
+              <input type="email" class="form-control" placeholder="For shipment notifications">
+            </div>
+            
+            <button type="submit" class="btn-logistics" style="width: 100%; background: var(--color-white); color: var(--color-gold);">
+              <i class="fas fa-search"></i> Track Shipment
+            </button>
+          </form>
+          
+          <div id="trackingResult" style="display: none; margin-top: 2rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); color: var(--color-white);">
+            <!-- Tracking result will be displayed here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipping Calculator - Using deep brown color -->
+    <section class="calculator-section" id="calculator">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Shipping Cost Calculator</h2>
+        <p class="section-subtitle animate-on-scroll">Get instant shipping estimates for your shipments</p>
+        
+        <div class="calculator-grid">
+          <form class="calculator-form animate-on-scroll" id="shippingCalculator">
+            <div class="form-group">
+              <label>Origin</label>
+              <select class="form-control" id="origin">
+                <option value="aba">Aba, Nigeria</option>
+                <option value="lagos">Lagos, Nigeria</option>
+                <option value="abuja">Abuja, Nigeria</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>Destination</label>
+              <select class="form-control" id="destination">
+                <option value="lagos">Lagos, Nigeria</option>
+                <option value="abuja">Abuja, Nigeria</option>
+                <option value="usa">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="germany">Germany</option>
+                <option value="china">China</option>
+                <option value="uae">UAE</option>
+                <option value="ghana">Ghana</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>Package Weight (kg)</label>
+              <input type="number" class="form-control" min="0.1" max="100" step="0.1" value="5" id="weight">
+            </div>
+            
+            <div class="form-group">
+              <label>Package Dimensions (cm)</label>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                <input type="number" class="form-control" placeholder="Length" value="30" id="length">
+                <input type="number" class="form-control" placeholder="Width" value="20" id="width">
+                <input type="number" class="form-control" placeholder="Height" value="15" id="height">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Service Type</label>
+              <select class="form-control" id="serviceType">
+                <option value="standard">Standard (5-10 days)</option>
+                <option value="express">Express (3-5 days)</option>
+                <option value="priority">Priority (1-2 days)</option>
+              </select>
+            </div>
+            
+            <button type="button" class="btn-logistics" style="width: 100%;" onclick="calculateShipping()">
+              <i class="fas fa-calculator"></i> Calculate Shipping
+            </button>
+          </form>
+          
+          <div class="calculator-result animate-on-scroll" id="shippingResult">
+            <div class="result-value">₦0</div>
+            <div class="result-label">Estimated Shipping Cost</div>
+            
+            <div style="margin-top: 2rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 0.5rem;">
+                <span>Delivery Time:</span>
+                <strong id="deliveryTime">5-7 Days</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 0.5rem;">
+                <span>Insurance:</span>
+                <strong>Included</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Tracking:</span>
+                <strong>24/7</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section - Using deep brown color -->
+    <section class="logistics-cta" id="cta">
+      <div class="container">
+        <div class="logistics-cta-content animate-on-scroll">
+          <h2>Ready to Ship Worldwide?</h2>
+          <p>Join thousands of businesses already using AGTM's reliable logistics solutions for their international shipments.</p>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="register.html" class="btn-logistics" style="background: var(--color-white); color: var(--color-gold);">
+              <i class="fas fa-user-plus"></i> Create Account
+            </a>
+            <a href="#contact" class="btn btn-outline" style="border-color: var(--color-white); color: var(--color-white);">
+              <i class="fas fa-headset"></i> Contact Support
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer (Matching index.html exactly) -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-about">
+            <div class="footer-logo">AGTM</div>
+            <p>
+              Aba Global Trade Marketplace connects Nigerian manufacturers with
+              global buyers and suppliers. We're building Africa's premier
+              digital trade platform.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="suppliers.html">Suppliers</a></li>
+              <li><a href="categories.html">Categories</a></li>
+              <li><a href="logistics.html">Logistics</a></li>
+              <li><a href="about.html">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>User Types</h4>
+            <ul>
+              <li>
+                <a href="manufacturer.html">For Manufacturers</a>
+              </li>
+              <li><a href="supplier.html">For Suppliers</a></li>
+              <li><a href="buyer.html">For Buyers</a></li>
+              <li><a href="#exporters">For Exporters</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#help">Help Center</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#terms">Terms of Service</a></li>
+              <li><a href="#privacy">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Aba Global Trade Marketplace (AGTM). All rights
+            reserved.
+          </p>
+          <p>Connecting Aba to the World | Made in Nigeria</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Logistics Page Specific JavaScript -->
+    <script>
+      // Animation on scroll for logistics page
+      document.addEventListener('DOMContentLoaded', function() {
+        // Use existing animation system if available
+        if (typeof initAnimations !== 'undefined') {
+          initAnimations();
+        } else {
+          // Fallback animation
+          const animateElements = document.querySelectorAll('.animate-on-scroll');
+          
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('animate');
+              }
+            });
+          }, { threshold: 0.1 });
+          
+          animateElements.forEach(el => {
+            observer.observe(el);
+          });
+        }
+        
+        // Set up tracking form
+        const trackingForm = document.getElementById('trackingForm');
+        const trackingResult = document.getElementById('trackingResult');
+        
+        if (trackingForm) {
+          trackingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showTrackingResult();
+          });
+        }
+        
+        // Initial calculation
+        calculateShipping();
+        
+        // Add event listeners for calculator
+        document.getElementById('destination').addEventListener('change', calculateShipping);
+        document.getElementById('weight').addEventListener('input', calculateShipping);
+        document.getElementById('length').addEventListener('input', calculateShipping);
+        document.getElementById('width').addEventListener('input', calculateShipping);
+        document.getElementById('height').addEventListener('input', calculateShipping);
+        document.getElementById('serviceType').addEventListener('change', calculateShipping);
+        document.getElementById('origin').addEventListener('change', calculateShipping);
+      });
+      
+      // Show tracking result
+      function showTrackingResult() {
+        const trackingResult = document.getElementById('trackingResult');
+        if (trackingResult) {
+          trackingResult.innerHTML = `
+            <div>
+              <h4 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-truck" style="color: var(--color-gold);"></i>
+                Shipment Status: <span style="color: var(--color-gold); margin-left: 0.5rem;">In Transit</span>
+              </h4>
+              <div style="background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: var(--radius-md);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>Tracking Number:</span>
+                  <strong>GL-78452369</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>Current Location:</span>
+                  <strong>Lagos, Nigeria</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>Estimated Delivery:</span>
+                  <strong>Dec 15, 2024</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span>Last Updated:</span>
+                  <strong>2 hours ago</strong>
+                </div>
+              </div>
+              <button onclick="window.location.href='supplier-tracking.html'" class="btn-logistics" style="width: 100%; margin-top: 1rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); color: var(--color-white);">
+                <i class="fas fa-map-marker-alt"></i> View Detailed Tracking
+              </button>
+            </div>
+          `;
+          trackingResult.style.display = 'block';
+        }
+      }
+      
+      // Calculate shipping cost
+      function calculateShipping() {
+        const origin = document.getElementById('origin').value;
+        const destination = document.getElementById('destination').value;
+        const weight = parseFloat(document.getElementById('weight').value) || 5;
+        const length = parseFloat(document.getElementById('length').value) || 30;
+        const width = parseFloat(document.getElementById('width').value) || 20;
+        const height = parseFloat(document.getElementById('height').value) || 15;
+        const serviceType = document.getElementById('serviceType').value;
+        
+        // Base rates
+        let baseRate = 5000; // Base rate in Naira
+        
+        // Origin multiplier
+        const originRates = {
+          'aba': 1.0,
+          'lagos': 1.2,
+          'abuja': 1.3
+        };
+        
+        // Destination multiplier
+        const destinationRates = {
+          'lagos': 1.0,
+          'abuja': 1.5,
+          'usa': 8.0,
+          'uk': 7.5,
+          'germany': 7.0,
+          'china': 6.5,
+          'uae': 4.0,
+          'ghana': 2.5
+        };
+        
+        // Service type multiplier
+        const serviceMultipliers = {
+          'standard': 1.0,
+          'express': 1.8,
+          'priority': 2.5
+        };
+        
+        // Calculate volume weight
+        const volume = (length * width * height) / 5000; // Volume weight in kg
+        const chargeableWeight = Math.max(weight, volume);
+        
+        // Calculate total
+        const originRate = originRates[origin] || 1.0;
+        const destinationRate = destinationRates[destination] || 1.0;
+        const serviceMultiplier = serviceMultipliers[serviceType] || 1.0;
+        const total = Math.round(baseRate * originRate * destinationRate * serviceMultiplier * chargeableWeight);
+        
+        // Update result
+        const resultElement = document.getElementById('shippingResult');
+        if (resultElement) {
+          resultElement.querySelector('.result-value').textContent = `₦${total.toLocaleString()}`;
+          
+          // Update delivery time based on service and destination
+          let deliveryTime = '5-10 Days';
+          if (serviceType === 'express') deliveryTime = '3-5 Days';
+          if (serviceType === 'priority') deliveryTime = '1-2 Days';
+          
+          // Adjust for international destinations
+          if (destination !== 'lagos' && destination !== 'abuja') {
+            if (serviceType === 'standard') deliveryTime = '7-14 Days';
+            if (serviceType === 'express') deliveryTime = '4-7 Days';
+            if (serviceType === 'priority') deliveryTime = '2-4 Days';
+          }
+          
+          document.getElementById('deliveryTime').textContent = deliveryTime;
+        }
+      }
+    </script>
+  </body>
+</html>

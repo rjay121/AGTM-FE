@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Aba Global Trade Marketplace (AGTM) - Connecting Manufacturers & Suppliers
+    </title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Additional Logistics Section Styles - Using YOUR colors */
+      .logistics-section {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--color-light-gray), #e8e1d7);
+      }
+
+      .logistics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .logistics-card {
+        background: var(--color-white);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-fast);
+        text-align: center;
+        border: 1px solid var(--color-beige);
+      }
+
+      .logistics-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--color-gold);
+      }
+
+      .logistics-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--color-gold), var(--color-bronze));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: var(--color-white);
+        font-size: 2rem;
+      }
+
+      .logistics-card h3 {
+        color: var(--color-deep-brown);
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+
+      .logistics-card p {
+        color: var(--color-gray);
+        line-height: 1.6;
+        font-size: 1rem;
+      }
+
+      .coverage-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+      }
+
+      .coverage-stat {
+        text-align: center;
+      }
+
+      .coverage-stat .number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--color-gold);
+        display: block;
+      }
+
+      .coverage-stat .label {
+        color: var(--color-deep-brown);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .btn-logistics {
+        background: linear-gradient(135deg, var(--color-gold), var(--color-bronze));
+        color: var(--color-white);
+        padding: 0.75rem 2rem;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        transition: all var(--transition-fast);
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .btn-logistics:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(187, 148, 105, 0.3);
+        background: linear-gradient(135deg, var(--color-bronze), var(--color-gold));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="header">
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i class="fas fa-globe-africa"></i>
+            <div class="logo-text">AG<span>TM</span></div>
+          </div>
+
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="manufacturer.html">Suppliers</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="logistics.html">Logistics</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+
+          <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn">Register</a>
+            <a href="cart.html" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cartCount">0</span>
+            </a>
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              aria-label="Toggle theme"
+            >
+              🌙
+            </button>
+          </div>
+
+          <button class="mobile-menu-btn">☰</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Connecting Aba Manufacturers with Global Markets</h1>
+          <p>
+            Discover high-quality products from Aba's finest manufacturers,
+            connect with reliable suppliers, and grow your business on Africa's
+            premier trade marketplace.
+          </p>
+
+          <div class="search-container">
+            <form class="search-form">
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Search for products, suppliers, or categories..."
+              />
+              <button type="submit" class="btn search-btn">
+                <i class="fas fa-search"></i> Search
+              </button>
+            </form>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3 class="stat-number" data-count="500">0+</h3>
+              <p>Manufacturers</p>
+            </div>
+            <div class="stat-item">
+              <h3 class="stat-number" data-count="2000">0+</h3>
+              <p>Products</p>
+            </div>
+            <div class="stat-item">
+              <h3 class="stat-number" data-count="100">0+</h3>
+              <p>Countries</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGISTICS SECTION -->
+    <section class="logistics-section" id="logistics">
+      <div class="container">
+        <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+          <h2 class="section-title">Global Logistics & Shipping Solutions</h2>
+          <p class="section-subtitle" style="max-width: 700px; margin: 0 auto; color: var(--color-gray);">
+            From Aba to anywhere in the world - Reliable shipping with our trusted logistics partners
+          </p>
+        </div>
+
+        <div class="logistics-grid">
+          <div class="logistics-card">
+            <div class="logistics-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <h3>Nationwide Delivery</h3>
+            <p>Fast and reliable shipping across all 36 states in Nigeria with our network of trusted carriers.</p>
+            <div style="margin-top: 1.5rem;">
+              <span class="coverage-stat">
+                <span class="number">36</span>
+                <span class="label">States</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="logistics-card">
+            <div class="logistics-icon">
+              <i class="fas fa-globe-africa"></i>
+            </div>
+            <h3>International Shipping</h3>
+            <p>Seamless international delivery to over 100 countries with customs clearance and tracking.</p>
+            <div style="margin-top: 1.5rem;">
+              <span class="coverage-stat">
+                <span class="number">100+</span>
+                <span class="label">Countries</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="logistics-card">
+            <div class="logistics-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure & Insured</h3>
+            <p>Every shipment is fully insured with real-time tracking and secure handling from pickup to delivery.</p>
+            <div style="margin-top: 1.5rem;">
+              <span class="coverage-stat">
+                <span class="number">₦100M</span>
+                <span class="label">Insurance</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coverage-stats">
+          <div class="coverage-stat">
+            <span class="number">2-4</span>
+            <span class="label">Days Nationwide</span>
+          </div>
+          <div class="coverage-stat">
+            <span class="number">5-10</span>
+            <span class="label">Days International</span>
+          </div>
+          <div class="coverage-stat">
+            <span class="number">24/7</span>
+            <span class="label">Tracking</span>
+          </div>
+          <div class="coverage-stat">
+            <span class="number">99%</span>
+            <span class="label">On-time Delivery</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+          <a href="logistics.html" class="btn-logistics">
+            <i class="fas fa-shipping-fast"></i> Explore Logistics Solutions
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories" id="categories">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">
+          Connect with Our Community
+        </h2>
+        <p class="section-subtitle animate-on-scroll">
+          Join thousands of businesses already growing on AGTM
+        </p>
+
+        <div class="categories-grid">
+          <a href="reg-manufacturer.html" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-industry"></i>
+            </div>
+            <div class="category-content">
+              <h3>Manufacturers</h3>
+              <p>
+                Showcase your products to global buyers. Get verified and
+                increase your sales.
+              </p>
+              <button class="btn btn-outline">Join as Manufacturer</button>
+            </div>
+          </a>
+
+          <a href="reg-supplier.html" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-truck-loading"></i>
+            </div>
+            <div class="category-content">
+              <h3>Raw Material Suppliers</h3>
+              <p>
+                Connect with manufacturers who need your materials. Streamline
+                your supply chain.
+              </p>
+              <button class="btn btn-outline">Join as Supplier</button>
+            </div>
+          </a>
+
+          <a href="reg-buyer.html" class="category-card animate-on-scroll">
+            <div class="category-icon">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="category-content">
+              <h3>Buyers & Retailers</h3>
+              <p>
+                Source quality products directly from manufacturers. Get
+                competitive prices.
+              </p>
+              <button class="btn btn-outline">Join as Buyer</button>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-products" id="products">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Featured Products</h2>
+        <p class="section-subtitle animate-on-scroll">
+          Discover handcrafted excellence from Aba's finest manufacturers
+        </p>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="view-all">
+          <a href="products.html" class="btn animate-on-scroll"
+            >View All Products <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-suppliers" id="suppliers">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Trusted Suppliers</h2>
+        <p class="section-subtitle animate-on-scroll">
+          Connect with verified suppliers and manufacturers
+        </p>
+
+        <div class="suppliers-grid" id="suppliersGrid"></div>
+
+        <div class="view-all">
+          <a href="suppliers.html" class="btn btn-secondary animate-on-scroll"
+            >Browse All Suppliers <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section animate-on-scroll">
+      <div class="container">
+        <h2>Ready to Grow Your Business?</h2>
+        <p>
+          Join thousands of successful businesses already trading on AGTM.
+          Whether you're a manufacturer, supplier, or buyer, we have the tools
+          you need to succeed.
+        </p>
+
+        <div class="cta-buttons">
+          <button class="btn" onclick="window.location.href='register.html'">Create Free Account</button>
+          <button class="btn btn-outline" onclick="window.location.href='logistics.html'">
+            <i class="fas fa-truck"></i> View Logistics
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (Homepage Summary) -->
+    <section class="about-section homepage-about" id="about">
+      <div class="container">
+        <div class="about-header">
+          <h2 class="section-title">About Aba Global Trade Marketplace</h2>
+          <p class="section-subtitle">
+            Bridging Local Manufacturing Excellence with Global Opportunities
+          </p>
+        </div>
+
+        <div
+          class="about-content"
+          style="
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+            flex-wrap: wrap;
+          "
+        >
+          <div style="flex: 1; min-width: 260px">
+            <h3>Our Story</h3>
+            <p>
+              Founded in the heart of Aba, AGTM connects Aba manufacturers and
+              artisans with buyers and suppliers around the world. We're
+              committed to showcasing the craftsmanship and innovation of the
+              region while helping businesses scale.
+            </p>
+            <p>
+              <a href="about.html" class="btn btn-outline"
+                >Read More About Us</a
+              >
+            </p>
+          </div>
+          <div style="flex: 1; min-width: 260px">
+            <div
+              class="image-placeholder"
+              style="
+                background-color: var(--color-light-gray);
+                padding: var(--spacing-lg);
+                border-radius: var(--radius-md);
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-hands-helping"
+                style="font-size: 3rem; color: var(--color-bronze)"
+              ></i>
+              <p style="margin-top: var(--spacing-sm)">
+                Connecting Manufacturers with Global Markets
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-about">
+            <div class="footer-logo">AGTM</div>
+            <p>
+              Aba Global Trade Marketplace connects Nigerian manufacturers with
+              global buyers and suppliers. We're building Africa's premier
+              digital trade platform.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="suppliers.html">Suppliers</a></li>
+              <li><a href="categories.html">Categories</a></li>
+              <li><a href="logistics.html">Logistics</a></li> <!-- ADDED -->
+              <li><a href="about.html">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>User Types</h4>
+            <ul>
+              <li>
+                <a href="manufacturer.html">For Manufacturers</a>
+              </li>
+              <li><a href="supplier.html">For Suppliers</a></li>
+              <li><a href="buyer.html">For Buyers</a></li>
+              <li><a href="#exporters">For Exporters</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#help">Help Center</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#terms">Terms of Service</a></li>
+              <li><a href="#privacy">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Aba Global Trade Marketplace (AGTM). All rights
+            reserved.
+          </p>
+          <p>Connecting Aba to the World | Made in Nigeria</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="loginModal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Login to AGTM</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" class="search-input" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              class="search-input"
+              required
+            />
+          </div>
+          <button type="submit" class="btn">Login</button>
+        </form>
+        <p class="modal-footer">
+          <a href="#forgot-password">Forgot Password?</a> |
+          <a href="#register">Create Account</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Join AGTM</h2>
+        <p>Select your account type:</p>
+        <div class="account-type-buttons">
+          <button class="btn btn-outline account-type-btn" onclick="window.location.href='manufacturer.html'">
+            <i class="fas fa-industry"></i>
+            Manufacturer
+          </button>
+          <button class="btn btn-outline account-type-btn" onclick="window.location.href='supplier.html'">
+            <i class="fas fa-truck-loading"></i>
+            Supplier
+          </button>
+          <button class="btn btn-outline account-type-btn" onclick="window.location.href='buyer.html'">
+            <i class="fas fa-shopping-bag"></i>
+            Buyer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="searchResultsModal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Search Results</h2>
+        <p>Search functionality will be implemented in the full application.</p>
+      </div>
+    </div>
+
+    <div class="modal" id="productDetailsModal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Product Details</h2>
+        <p>
+          Product details page will be implemented as a separate page in the
+          full application.
+        </p>
+      </div>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="script.js"></script>
+    
+  </body>
+</html>

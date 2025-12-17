@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AGTM Marketplace</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css">
+    <style>
+        /* FIX 1: ADD SCROLL TO MAIN CONTENT AREA */
+        .dashboard-content {
+            overflow-y: auto;
+            max-height: calc(100vh - 120px); /* Full viewport height minus header */
+            padding-right: 15px; /* Space for scrollbar */
+        }
+        
+        /* Custom scrollbar styling */
+        .dashboard-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .dashboard-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .dashboard-content::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        .dashboard-content::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Notification styles for demo */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Ensure body doesn't scroll */
+        body.dashboard-body {
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        /* Make main container fill height */
+        .dashboard-main {
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* NEW: Responsive Design */
+        @media (max-width: 1200px) {
+            .summary-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                z-index: 1000;
+                height: 100vh;
+            }
+            
+            .dashboard-sidebar.collapsed {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-sidebar:not(.collapsed) {
+                transform: translateX(0);
+            }
+            
+            .dashboard-main {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .sidebar-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .table-responsive {
+                overflow-x: auto;
+            }
+            
+            .admin-table th,
+            .admin-table td {
+                padding: 8px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .breadcrumb {
+                font-size: 0.85rem;
+            }
+            
+            .action-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* NEW: Search Functionality */
+        .search-container {
+            position: relative;
+            margin-right: 15px;
+        }
+        
+        .search-input {
+            padding: 8px 15px 8px 40px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            width: 250px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+            width: 300px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        /* NEW: Notifications Panel */
+        .notifications-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .notifications-panel.show {
+            right: 0;
+        }
+        
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .notification-item {
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .notification-item.unread {
+            background: #e7f1ff;
+            border-left-color: #2563eb;
+        }
+        
+        /* NEW: Page Transition Effects */
+        .page-transition {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0.8; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* NEW: Print Styles */
+        @media print {
+            .dashboard-sidebar,
+            .dashboard-header,
+            .btn-print,
+            .search-container,
+            .sidebar-footer,
+            .btn-alert {
+                display: none !important;
+            }
+            
+            .dashboard-main {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .dashboard-content {
+                overflow: visible;
+                max-height: none;
+                padding: 0;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .admin-table {
+                border: 1px solid #000;
+            }
+            
+            .admin-table th,
+            .admin-table td {
+                border: 1px solid #000;
+                padding: 8px;
+            }
+        }
+        
+        /* NEW: Bulk Actions */
+        .bulk-actions-bar {
+            display: none;
+            padding: 10px 15px;
+            background: #e7f1ff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .bulk-actions-bar.show {
+            display: flex;
+        }
+        
+        .select-all-checkbox {
+            margin-right: 10px;
+        }
+        
+        .table-checkbox {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* NEW: Loading Spinner */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1002;
+        }
+        
+        .loading-spinner.show {
+            display: block;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* NEW: Modal for User Management */
+        .user-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1003;
+        }
+        
+        .user-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* NEW: Data Filter */
+        .data-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+        }
+        
+        /* NEW: Mobile Menu Overlay */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        
+        .mobile-overlay.show {
+            display: block;
+        }
+        
+        /* NEW: Improved link styles */
+        .nav-link.active {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 3px solid #3b82f6;
+        }
+        
+        /* NEW: Demo page content styles */
+        .demo-page-content {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .demo-page-content h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .demo-page-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="dashboard-body admin-dashboard">
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+    
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Notifications Panel -->
+    <div class="notifications-panel" id="notificationsPanel">
+        <div class="notifications-header">
+            <h3>Notifications</h3>
+            <button class="btn-close" onclick="toggleNotifications()">&times;</button>
+        </div>
+        <div class="notifications-list" id="notificationsList">
+            <!-- Notifications loaded dynamically -->
+        </div>
+    </div>
+    
+    <!-- User Management Modal -->
+    <div class="user-modal" id="userModal">
+        <div class="user-modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 id="modalTitle">Add New User</h3>
+                <button class="btn-close" onclick="closeUserModal()">&times;</button>
+            </div>
+            <form id="userForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="userName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="userRole" class="form-control" required>
+                        <option value="admin">Admin</option>
+                        <option value="moderator">Moderator</option>
+                        <option value="support">Support</option>
+                        <option value="viewer">Viewer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="userStatus" class="form-control" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Save User</button>
+                    <button type="button" class="btn btn-outline" onclick="closeUserModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="dashboard-sidebar admin-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-shield-alt"></i>
+                <div class="logo-text">AG<span>TM</span> Admin</div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="user-profile">
+            <div class="profile-image admin">
+                <i class="fas fa-user-cog"></i>
+            </div>
+            <div class="profile-info">
+                <h4>Super Admin</h4>
+                <span class="profile-role">Administrator</span>
+                <div class="admin-badge">
+                    <i class="fas fa-crown"></i> Full Access
+                </div>
+            </div>
+        </div>
+
+        <!-- FIXED: SIDEBAR NAVIGATION LINKS - Now they will navigate to actual pages -->
+        <ul class="sidebar-nav">
+            <li class="nav-item active">
+                <a href="admin.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-users.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>User Management</span>
+                    <span class="badge badge-warning">3</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-verification.html" class="nav-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Verification Requests</span>
+                    <span class="badge badge-primary">12</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-products.html" class="nav-link">
+                    <i class="fas fa-box"></i>
+                    <span>Product Approvals</span>
+                    <span class="badge badge-danger">8</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-orders.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-payments.html" class="nav-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments & Refunds</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-support.html" class="nav-link">
+                    <i class="fas fa-headset"></i>
+                    <span>Support Tickets</span>
+                    <span class="badge badge-danger">5</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-moderation.html" class="nav-link">
+                    <i class="fas fa-flag"></i>
+                    <span>Content Moderation</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-marketing.html" class="nav-link">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Marketing & Promotions</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-analytics.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics & Reports</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-settings.html" class="nav-link">
+                    <i class="fas fa-cogs"></i>
+                    <span>System Settings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-security.html" class="nav-link">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Security & Logs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="admin-roles.html" class="nav-link">
+                    <i class="fas fa-user-tag"></i>
+                    <span>Admin Roles</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="btn btn-outline btn-sm">
+                <i class="fas fa-external-link-alt"></i> View Platform
+            </a>
+            <a href="logout.html" class="btn btn-outline btn-sm logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Header -->
+        <header class="dashboard-header admin-header">
+            <div class="header-left">
+                <h1 class="page-title">Admin Dashboard</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Platform</a> <span class="breadcrumb-separator">›</span>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <!-- NEW: Search Bar -->
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search users, products, orders..." 
+                           onkeyup="searchContent(this.value)" id="searchInput">
+                </div>
+                
+                <div class="system-status">
+                    <span class="status-indicator active"></span>
+                    <span class="status-text">System: Operational</span>
+                </div>
+                <div class="header-actions">
+                    <!-- NEW: Notifications Button -->
+                    <button class="btn-alert" id="notificationsBtn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="alert-count" id="notificationCount">3</span>
+                    </button>
+                    
+                    <button class="btn-alert" id="alertBtn">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span class="alert-count">2</span>
+                    </button>
+                    
+                    <!-- NEW: Print Button -->
+                    <button class="btn-alert" onclick="printPage()" title="Print">
+                        <i class="fas fa-print"></i>
+                    </button>
+                    
+                    <div class="user-dropdown">
+                        <button class="user-menu-btn">
+                            <div class="user-avatar admin">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <span>Super Admin</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="admin-profile.html" class="dropdown-item">
+                                <i class="fas fa-user-edit"></i> Admin Profile
+                            </a>
+                            <a href="admin-activity.html" class="dropdown-item">
+                                <i class="fas fa-history"></i> Activity Log
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="logout.html" class="dropdown-item logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NEW: Bulk Actions Bar -->
+        <div class="bulk-actions-bar" id="bulkActionsBar">
+            <div>
+                <input type="checkbox" id="selectAll" class="select-all-checkbox" onchange="toggleSelectAll(this)">
+                <span id="selectedCount">0 items selected</span>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-sm btn-danger" onclick="deleteSelected()">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="btn btn-sm btn-warning" onclick="exportSelected()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn btn-sm btn-outline" onclick="clearSelection()">
+                    Clear Selection
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Content - Now with scrolling -->
+        <div class="dashboard-content page-transition" id="dashboardContent">
+            <!-- NEW: Data Filter -->
+            <div class="data-filter" id="dataFilter" style="display: none;">
+                <select class="filter-select" id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="manufacturer">Manufacturer</option>
+                    <option value="supplier">Supplier</option>
+                </select>
+                <select class="filter-select" id="filterStatus">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+                <input type="date" class="filter-select" id="filterDate">
+                <button class="btn btn-sm btn-outline" onclick="applyFilters()">Apply Filters</button>
+                <button class="btn btn-sm btn-outline" onclick="resetFilters()">Reset</button>
+            </div>
+            
+            <!-- Your existing dashboard content remains exactly as is -->
+            <!-- Admin Summary Cards -->
+            <div class="summary-cards">
+                <div class="summary-card admin-card">
+                    <div class="card-icon primary">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Total Users</h3>
+                        <div class="card-value">1,245</div>
+                        <div class="card-breakdown">
+                            <span class="breakdown-item">
+                                <span class="dot manufacturers"></span>
+                                Manufacturers: 324
+                            </span>
+                            <span class="breakdown-item">
+                                <span class="dot suppliers"></span>
+                                Suppliers: 187
+                            </span>
+                            <span class="breakdown-item">
+                                <span class="dot buyers"></span>
+                                Buyers: 734
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card admin-card">
+                    <div class="card-icon warning">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Pending Verifications</h3>
+                        <div class="card-value">12</div>
+                        <div class="card-breakdown">
+                            <span class="breakdown-item">
+                                <span class="dot pending"></span>
+                                Manufacturers: 8
+                            </span>
+                            <span class="breakdown-item">
+                                <span class="dot pending"></span>
+                                Suppliers: 4
+                            </span>
+                        </div>
+                        <button class="btn btn-sm btn-warning" onclick="window.location.href='admin-verification.html'">Review Now</button>
+                    </div>
+                </div>
+                <div class="summary-card admin-card">
+                    <div class="card-icon danger">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Product Approvals</h3>
+                        <div class="card-value">8</div>
+                        <div class="card-change negative">
+                            <i class="fas fa-clock"></i> Awaiting review
+                        </div>
+                        <button class="btn btn-sm btn-danger" onclick="window.location.href='admin-products.html'">Approve Products</button>
+                    </div>
+                </div>
+                <div class="summary-card admin-card">
+                    <div class="card-icon success">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Active Orders</h3>
+                        <div class="card-value">45</div>
+                        <div class="card-breakdown">
+                            <span class="breakdown-item">
+                                <span class="dot processing"></span>
+                                Processing: 28
+                            </span>
+                            <span class="breakdown-item">
+                                <span class="dot shipped"></span>
+                                Shipped: 17
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card admin-card">
+                    <div class="card-icon info">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Total Sales</h3>
+                        <div class="card-value">₦12.5M</div>
+                        <div class="card-change positive">
+                            <i class="fas fa-arrow-up"></i> 18% this month
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card admin-card">
+                    <div class="card-icon secondary">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Platform Revenue</h3>
+                        <div class="card-value">₦1.8M</div>
+                        <div class="card-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% this month
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Activity Feed -->
+            <div class="activity-feed">
+                <div class="feed-header">
+                    <h3>Real-time Activity Feed</h3>
+                    <button class="btn-refresh">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <div class="feed-content">
+                    <div class="feed-item new-user">
+                        <div class="feed-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="feed-details">
+                            <h4>New User Registration</h4>
+                            <p>Global Fabrics Inc. registered as a buyer</p>
+                            <span class="feed-time">2 minutes ago</span>
+                        </div>
+                        <div class="feed-actions">
+                            <button class="btn btn-sm btn-outline" onclick="window.location.href='admin-users.html'">View</button>
+                        </div>
+                    </div>
+                    <div class="feed-item verification">
+                        <div class="feed-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="feed-details">
+                            <h4>Verification Submitted</h4>
+                            <p>Aba Textiles Ltd submitted verification documents</p>
+                            <span class="feed-time">15 minutes ago</span>
+                        </div>
+                        <div class="feed-actions">
+                            <button class="btn btn-sm btn-primary" onclick="window.location.href='admin-verification.html'">Review</button>
+                        </div>
+                    </div>
+                    <div class="feed-item order">
+                        <div class="feed-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="feed-details">
+                            <h4>New Order Placed</h4>
+                            <p>Order #AGTM-2024-1290 for ₦450,000</p>
+                            <span class="feed-time">30 minutes ago</span>
+                        </div>
+                        <div class="feed-actions">
+                            <button class="btn btn-sm btn-outline" onclick="window.location.href='admin-orders.html'">Details</button>
+                        </div>
+                    </div>
+                    <div class="feed-item payment">
+                        <div class="feed-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="feed-details">
+                            <h4>Payment Processed</h4>
+                            <p>₦1,250,000 payment confirmed via Paystack</p>
+                            <span class="feed-time">1 hour ago</span>
+                        </div>
+                    </div>
+                    <div class="feed-item support">
+                        <div class="feed-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feed-details">
+                            <h4>Support Ticket Created</h4>
+                            <p>New ticket #ST-245: Order delivery issue</p>
+                            <span class="feed-time">2 hours ago</span>
+                        </div>
+                        <div class="feed-actions">
+                            <button class="btn btn-sm btn-warning" onclick="window.location.href='admin-support.html'">Assign</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section admin-charts">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Platform Growth Analytics</h3>
+                        <select class="chart-select">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue Breakdown</h3>
+                        <select class="chart-select">
+                            <option>This Month</option>
+                            <option>Last Month</option>
+                            <option>This Quarter</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Admin Actions -->
+            <div class="admin-actions">
+                <h3>Quick Admin Actions</h3>
+                <div class="action-grid">
+                    <button class="admin-action-btn" onclick="window.location.href='admin-verification.html'">
+                        <i class="fas fa-user-check"></i>
+                        <span>Verify Users</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="window.location.href='admin-products.html'">
+                        <i class="fas fa-box-check"></i>
+                        <span>Approve Products</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="window.location.href='admin-payments.html'">
+                        <i class="fas fa-money-check"></i>
+                        <span>Process Refunds</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="window.location.href='admin-marketing.html'">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Manage Promotions</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="window.location.href='admin-analytics.html'">
+                        <i class="fas fa-file-alt"></i>
+                        <span>View Reports</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="window.location.href='admin-settings.html'">
+                        <i class="fas fa-cogs"></i>
+                        <span>System Settings</span>
+                    </button>
+                    <!-- NEW: User Management Action -->
+                    <button class="admin-action-btn" onclick="openUserModal('add')">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Add User</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Verifications -->
+            <div class="admin-table-card">
+                <div class="table-header">
+                    <h3>Recent Verification Requests</h3>
+                    <a href="admin-verification.html" class="btn-view-all">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table" id="verificationsTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" class="table-checkbox" onchange="toggleRowSelection(this, 'verification')"></th>
+                                <th>Business Name</th>
+                                <th>Type</th>
+                                <th>Submitted</th>
+                                <th>Documents</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verificationsBody">
+                            <!-- Content loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pending Product Approvals -->
+            <div class="admin-table-card">
+                <div class="table-header">
+                    <h3>Pending Product Approvals</h3>
+                    <div class="table-actions-group">
+                        <button class="btn btn-sm btn-outline" onclick="exportTable('products')">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-sm btn-primary" onclick="window.location.href='admin-products.html'">
+                            <i class="fas fa-check-double"></i> Bulk Approve
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" class="table-checkbox" onchange="toggleRowSelection(this, 'product')"></th>
+                                <th>Product</th>
+                                <th>Supplier</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsBody">
+                            <!-- Content loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Alerts & Notifications -->
+            <div class="admin-alerts">
+                <div class="alert-card critical">
+                    <div class="alert-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <h4>Critical Alert</h4>
+                        <p>2 failed payment transactions requiring investigation</p>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="btn btn-sm btn-danger" onclick="window.location.href='admin-payments.html'">Investigate</button>
+                    </div>
+                </div>
+                <div class="alert-card warning">
+                    <div class="alert-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <h4>Warning</h4>
+                        <p>5 unassigned support tickets pending for over 24 hours</p>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="btn btn-sm btn-warning" onclick="window.location.href='admin-support.html'">Assign Now</button>
+                    </div>
+                </div>
+                <div class="alert-card info">
+                    <div class="alert-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <h4>System Update</h4>
+                        <p>Scheduled maintenance in 3 hours. Expected downtime: 30 minutes</p>
+                    </div>
+                    <div class="alert-actions">
+                        <button class="btn btn-sm btn-info" onclick="window.location.href='admin-settings.html'">Schedule</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="verificationModal">
+        <div class="modal-content modal-lg">
+            <button class="modal-close">&times;</button>
+            <h2>Verify Business Account</h2>
+            <div class="verification-content">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="productApprovalModal">
+        <div class="modal-content modal-lg">
+            <button class="modal-close">&times;</button>
+            <h2>Product Approval</h2>
+            <div class="approval-content">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Panel -->
+    <div class="alert-panel" id="alertPanel">
+        <div class="panel-header">
+            <h3>System Alerts</h3>
+            <button class="panel-close">&times;</button>
+        </div>
+        <div class="panel-content">
+            <!-- Alerts loaded dynamically -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        // Data Persistence
+        const Storage = {
+            save: (key, data) => {
+                try {
+                    localStorage.setItem(`agtm_${key}`, JSON.stringify(data));
+                    return true;
+                } catch (e) {
+                    console.error('Save error:', e);
+                    return false;
+                }
+            },
+            
+            load: (key, defaultValue = null) => {
+                try {
+                    const data = localStorage.getItem(`agtm_${key}`);
+                    return data ? JSON.parse(data) : defaultValue;
+                } catch (e) {
+                    console.error('Load error:', e);
+                    return defaultValue;
+                }
+            },
+            
+            remove: (key) => {
+                localStorage.removeItem(`agtm_${key}`);
+            }
+        };
+
+        // Initialize data
+        let users = Storage.load('users', [
+            { id: 1, name: "John Doe", email: "john@example.com", role: "admin", status: "active", createdAt: new Date() },
+            { id: 2, name: "Jane Smith", email: "jane@example.com", role: "moderator", status: "active", createdAt: new Date() },
+            { id: 3, name: "Bob Wilson", email: "bob@example.com", role: "support", status: "inactive", createdAt: new Date() }
+        ]);
+
+        let notifications = Storage.load('notifications', [
+            { id: 1, title: "New User Registered", message: "Global Fabrics Inc. registered as a buyer", type: "info", read: false, timestamp: new Date() },
+            { id: 2, title: "Payment Failed", message: "Transaction #TX-1234 failed", type: "warning", read: false, timestamp: new Date() },
+            { id: 3, title: "System Update", message: "Scheduled maintenance tomorrow", type: "info", read: true, timestamp: new Date() }
+        ]);
+
+        let verifications = Storage.load('verifications', [
+            { id: 1, business: "Aba Textiles Ltd", type: "manufacturer", submitted: "2 hours ago", documents: 5, status: "pending", selected: false },
+            { id: 2, business: "Obi's Leatherworks", type: "supplier", submitted: "5 hours ago", documents: 3, status: "pending", selected: false },
+            { id: 3, business: "Chinwe Fashion House", type: "manufacturer", submitted: "1 day ago", documents: 4, status: "reviewed", selected: false }
+        ]);
+
+        let products = Storage.load('products', [
+            { id: 1, name: "Premium African Print Fabric", supplier: "Aba Textiles Ltd", category: "Textiles & Fabrics", price: "₦12,500/yard", submitted: "3 hours ago", status: "pending", selected: false },
+            { id: 2, name: "Handmade Leather Shoes", supplier: "Obi's Leatherworks", category: "Footwear", price: "₦18,500/pair", submitted: "6 hours ago", status: "pending", selected: false }
+        ]);
+
+        // Admin Dashboard Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize admin charts
+            initializeAdminCharts();
+
+            // Sidebar toggle
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.querySelector('.dashboard-sidebar');
+            
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('collapsed');
+                });
+            }
+
+            // User dropdown
+            const userMenuBtn = document.querySelector('.user-menu-btn');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            
+            if (userMenuBtn) {
+                userMenuBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    dropdownMenu.classList.toggle('show');
+                });
+                
+                // Close dropdown when clicking elsewhere
+                document.addEventListener('click', function() {
+                    dropdownMenu.classList.remove('show');
+                });
+            }
+
+            // Alert panel
+            const alertBtn = document.getElementById('alertBtn');
+            const alertPanel = document.getElementById('alertPanel');
+            
+            if (alertBtn) {
+                alertBtn.addEventListener('click', function() {
+                    alertPanel.classList.add('show');
+                });
+                
+                alertPanel.querySelector('.panel-close').addEventListener('click', function() {
+                    alertPanel.classList.remove('show');
+                });
+            }
+
+            // Refresh feed
+            const refreshBtn = document.querySelector('.btn-refresh');
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', function() {
+                    this.classList.add('spinning');
+                    setTimeout(() => {
+                        this.classList.remove('spinning');
+                        showNotification('Activity feed refreshed');
+                    }, 1000);
+                });
+            }
+
+            // Initialize data
+            initializeData();
+            
+            // Load notifications
+            loadNotifications();
+            
+            // Update notification count
+            updateNotificationCount();
+
+            // Set active nav item based on current page
+            setActiveNavItem();
+            
+            // Load initial data for tables
+            loadVerificationsContent();
+            loadProductsContent();
+            
+            // User form submission
+            document.getElementById('userForm').addEventListener('submit', handleUserFormSubmit);
+            
+            // Close modals when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('user-modal')) {
+                    closeUserModal();
+                }
+            });
+            
+            // Add click handlers for sidebar navigation (for demo purposes)
+            setupSidebarNavigation();
+        });
+
+        function setupSidebarNavigation() {
+            const navLinks = document.querySelectorAll('.sidebar-nav a.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // For demo purposes, we'll show a notification
+                    // In production, these links will navigate to actual HTML files
+                    const pageName = this.querySelector('span').textContent;
+                    
+                    // Check if we're on the same page
+                    if (this.getAttribute('href') === window.location.pathname.split('/').pop()) {
+                        e.preventDefault();
+                        showNotification(`You are already on ${pageName} page`, 'info');
+                        return;
+                    }
+                    
+                    // Show loading notification
+                    showNotification(`Navigating to ${pageName}...`, 'info');
+                    
+                    // Simulate navigation delay
+                    setTimeout(() => {
+                        // In a real application, the browser would navigate to the href
+                        // For this demo, we'll just show a message
+                        showNotification(`This would navigate to: ${this.getAttribute('href')}`, 'info');
+                    }, 500);
+                });
+            });
+        }
+
+        function initializeData() {
+            // Save initial data if not exists
+            if (!Storage.load('users')) Storage.save('users', users);
+            if (!Storage.load('notifications')) Storage.save('notifications', notifications);
+            if (!Storage.load('verifications')) Storage.save('verifications', verifications);
+            if (!Storage.load('products')) Storage.save('products', products);
+        }
+
+        // Set active nav item based on current page
+        function setActiveNavItem() {
+            const currentPage = window.location.pathname.split('/').pop() || 'admin.html';
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                const link = item.querySelector('a');
+                if (link && link.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // NEW: Load table content functions
+        function loadVerificationsContent() {
+            const tbody = document.getElementById('verificationsBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = verifications.map(item => `
+                <tr data-id="${item.id}" data-type="verification">
+                    <td><input type="checkbox" class="table-checkbox row-checkbox" onchange="updateSelection()" ${item.selected ? 'checked' : ''}></td>
+                    <td>
+                        <div class="business-info">
+                            <div class="business-avatar">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div>
+                                <strong>${item.business}</strong>
+                                <div class="business-location">Aba, Abia State</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</td>
+                    <td>${item.submitted}</td>
+                    <td><span class="doc-count">${item.documents} files</span></td>
+                    <td><span class="status-badge ${item.status}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span></td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="btn-action view" title="View Details" onclick="viewVerification('${item.business}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-action approve" title="Approve" onclick="approveVerification(this, '${item.business}')">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="btn-action reject" title="Reject" onclick="rejectVerification(this, '${item.business}')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadProductsContent() {
+            const tbody = document.getElementById('productsBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = products.map(item => `
+                <tr data-id="${item.id}" data-type="product">
+                    <td><input type="checkbox" class="table-checkbox row-checkbox" onchange="updateSelection()" ${item.selected ? 'checked' : ''}></td>
+                    <td>
+                        <div class="product-info">
+                            <img src="https://via.placeholder.com/40" alt="Product" class="product-thumb">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <div class="product-desc">High-quality product description</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${item.supplier}</td>
+                    <td>${item.category}</td>
+                    <td>${item.price}</td>
+                    <td>${item.submitted}</td>
+                    <td><span class="status-badge ${item.status}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span></td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="btn-action preview" title="Preview" onclick="previewProduct('${item.name}')">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="btn-action approve" title="Approve" onclick="approveProduct(this, '${item.name}')">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="btn-action reject" title="Reject" onclick="rejectProduct(this, '${item.name}')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // NEW: Search Functionality
+        function searchContent(query) {
+            if (query.length < 2) return;
+            
+            const searchResults = [];
+            
+            // Search in users
+            users.forEach(user => {
+                if (user.name.toLowerCase().includes(query.toLowerCase()) || 
+                    user.email.toLowerCase().includes(query.toLowerCase())) {
+                    searchResults.push({ type: 'user', item: user });
+                }
+            });
+            
+            // Search in verifications
+            verifications.forEach(verification => {
+                if (verification.business.toLowerCase().includes(query.toLowerCase())) {
+                    searchResults.push({ type: 'verification', item: verification });
+                }
+            });
+            
+            // Search in products
+            products.forEach(product => {
+                if (product.name.toLowerCase().includes(query.toLowerCase()) || 
+                    product.supplier.toLowerCase().includes(query.toLowerCase())) {
+                    searchResults.push({ type: 'product', item: product });
+                }
+            });
+            
+            if (searchResults.length > 0) {
+                showNotification(`Found ${searchResults.length} results for "${query}"`);
+                
+                // Highlight search results in tables
+                highlightSearchResults(query);
+            }
+        }
+
+        function highlightSearchResults(query) {
+            // Remove previous highlights
+            document.querySelectorAll('.highlight').forEach(el => {
+                el.classList.remove('highlight');
+            });
+            
+            // Add highlights
+            const textNodes = document.createTreeWalker(
+                document.body,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+            
+            while (textNodes.nextNode()) {
+                const node = textNodes.currentNode;
+                if (node.textContent.toLowerCase().includes(query.toLowerCase())) {
+                    const span = document.createElement('span');
+                    span.className = 'highlight';
+                    span.style.backgroundColor = '#fff3cd';
+                    span.textContent = node.textContent;
+                    node.parentNode.replaceChild(span, node);
+                }
+            }
+        }
+
+        // NEW: Notifications System
+        function loadNotifications() {
+            const list = document.getElementById('notificationsList');
+            list.innerHTML = notifications.map(notif => `
+                <div class="notification-item ${notif.read ? '' : 'unread'}" data-id="${notif.id}">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h4 style="margin: 0 0 5px 0;">${notif.title}</h4>
+                            <p style="margin: 0; color: #666;">${notif.message}</p>
+                            <small style="color: #888;">${new Date(notif.timestamp).toLocaleString()}</small>
+                        </div>
+                        <button class="btn-close btn-sm" onclick="markNotificationAsRead(${notif.id})" style="background: none; border: none; font-size: 18px; cursor: pointer;">&times;</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationsPanel');
+            const overlay = document.getElementById('mobileOverlay');
+            panel.classList.toggle('show');
+            overlay.classList.toggle('show');
+        }
+
+        function markNotificationAsRead(id) {
+            notifications = notifications.map(notif => 
+                notif.id === id ? {...notif, read: true} : notif
+            );
+            Storage.save('notifications', notifications);
+            loadNotifications();
+            updateNotificationCount();
+        }
+
+        function updateNotificationCount() {
+            const unreadCount = notifications.filter(n => !n.read).length;
+            document.getElementById('notificationCount').textContent = unreadCount;
+        }
+
+        // NEW: User Management
+        function openUserModal(mode, userId = null) {
+            const modal = document.getElementById('userModal');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('userForm');
+            
+            if (mode === 'add') {
+                title.textContent = 'Add New User';
+                form.reset();
+                form.dataset.mode = 'add';
+            } else if (mode === 'edit' && userId) {
+                title.textContent = 'Edit User';
+                const user = users.find(u => u.id === userId);
+                if (user) {
+                    document.getElementById('userName').value = user.name;
+                    document.getElementById('userEmail').value = user.email;
+                    document.getElementById('userRole').value = user.role;
+                    document.getElementById('userStatus').value = user.status;
+                    form.dataset.mode = 'edit';
+                    form.dataset.userId = userId;
+                }
+            }
+            
+            modal.classList.add('show');
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('show');
+        }
+
+        function handleUserFormSubmit(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const mode = form.dataset.mode;
+            const userId = form.dataset.userId;
+            
+            const userData = {
+                name: document.getElementById('userName').value,
+                email: document.getElementById('userEmail').value,
+                role: document.getElementById('userRole').value,
+                status: document.getElementById('userStatus').value,
+                createdAt: new Date()
+            };
+            
+            if (mode === 'add') {
+                userData.id = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+                users.push(userData);
+                showNotification('User added successfully');
+            } else if (mode === 'edit' && userId) {
+                const index = users.findIndex(u => u.id === parseInt(userId));
+                if (index !== -1) {
+                    users[index] = { ...users[index], ...userData };
+                    showNotification('User updated successfully');
+                }
+            }
+            
+            Storage.save('users', users);
+            closeUserModal();
+            
+            // Refresh if needed
+            showNotification('User data saved successfully');
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                users = users.filter(u => u.id !== userId);
+                Storage.save('users', users);
+                showNotification('User deleted successfully');
+            }
+        }
+
+        // NEW: Bulk Actions
+        function toggleSelectAll(checkbox) {
+            const checkboxes = document.querySelectorAll('.row-checkbox');
+            checkboxes.forEach(cb => {
+                cb.checked = checkbox.checked;
+                const row = cb.closest('tr');
+                const id = row.dataset.id;
+                const type = row.dataset.type;
+                
+                // Update data
+                if (type === 'verification') {
+                    const index = verifications.findIndex(v => v.id === parseInt(id));
+                    if (index !== -1) verifications[index].selected = checkbox.checked;
+                } else if (type === 'product') {
+                    const index = products.findIndex(p => p.id === parseInt(id));
+                    if (index !== -1) products[index].selected = checkbox.checked;
+                }
+            });
+            
+            updateSelection();
+        }
+
+        function toggleRowSelection(checkbox, type) {
+            const table = checkbox.closest('table');
+            const allCheckboxes = table.querySelectorAll('.row-checkbox');
+            const headerCheckbox = table.querySelector('thead .table-checkbox');
+            if (headerCheckbox) {
+                headerCheckbox.checked = Array.from(allCheckboxes).every(cb => cb.checked);
+            }
+            
+            updateSelection();
+        }
+
+        function updateSelection() {
+            const selected = document.querySelectorAll('.row-checkbox:checked');
+            const count = selected.length;
+            document.getElementById('selectedCount').textContent = `${count} items selected`;
+            
+            // Update bulk actions bar visibility
+            const bulkBar = document.getElementById('bulkActionsBar');
+            if (count > 0) {
+                bulkBar.classList.add('show');
+            } else {
+                bulkBar.classList.remove('show');
+            }
+        }
+
+        function deleteSelected() {
+            const selected = document.querySelectorAll('.row-checkbox:checked');
+            if (selected.length === 0) {
+                showNotification('Please select items to delete', 'warning');
+                return;
+            }
+            
+            if (confirm(`Delete ${selected.length} selected items?`)) {
+                selected.forEach(checkbox => {
+                    const row = checkbox.closest('tr');
+                    const id = parseInt(row.dataset.id);
+                    const type = row.dataset.type;
+                    
+                    if (type === 'verification') {
+                        verifications = verifications.filter(v => v.id !== id);
+                    } else if (type === 'product') {
+                        products = products.filter(p => p.id !== id);
+                    }
+                    
+                    row.remove();
+                });
+                
+                // Save data
+                Storage.save('verifications', verifications);
+                Storage.save('products', products);
+                
+                showNotification(`${selected.length} items deleted successfully`);
+                clearSelection();
+            }
+        }
+
+        function exportSelected() {
+            const selected = document.querySelectorAll('.row-checkbox:checked');
+            if (selected.length === 0) {
+                showNotification('Please select items to export', 'warning');
+                return;
+            }
+            
+            const data = [];
+            selected.forEach(checkbox => {
+                const row = checkbox.closest('tr');
+                const cells = row.querySelectorAll('td');
+                const rowData = {};
+                
+                cells.forEach((cell, index) => {
+                    if (index > 0) { // Skip checkbox column
+                        const header = row.closest('table').querySelectorAll('th')[index].textContent;
+                        rowData[header] = cell.textContent.trim();
+                    }
+                });
+                
+                data.push(rowData);
+            });
+            
+            // Convert to CSV
+            const csv = convertToCSV(data);
+            downloadCSV(csv, 'export.csv');
+            
+            showNotification(`${selected.length} items exported successfully`);
+        }
+
+        function convertToCSV(data) {
+            if (data.length === 0) return '';
+            
+            const headers = Object.keys(data[0]);
+            const csvRows = [
+                headers.join(','),
+                ...data.map(row => headers.map(header => JSON.stringify(row[header] || '')).join(','))
+            ];
+            
+            return csvRows.join('\n');
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function clearSelection() {
+            document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = false);
+            document.querySelectorAll('thead .table-checkbox').forEach(cb => cb.checked = false);
+            updateSelection();
+        }
+
+        // NEW: Print Functionality
+        function printPage() {
+            window.print();
+        }
+
+        function exportTable(type) {
+            let data, filename;
+            
+            switch(type) {
+                case 'products':
+                    data = products;
+                    filename = 'products_export.csv';
+                    break;
+                case 'verifications':
+                    data = verifications;
+                    filename = 'verifications_export.csv';
+                    break;
+                case 'users':
+                    data = users;
+                    filename = 'users_export.csv';
+                    break;
+                default:
+                    return;
+            }
+            
+            const csv = convertToCSV(data);
+            downloadCSV(csv, filename);
+            showNotification(`${type} exported successfully`);
+        }
+
+        // NEW: Data Filtering
+        function applyFilters() {
+            const type = document.getElementById('filterType').value;
+            const status = document.getElementById('filterStatus').value;
+            const date = document.getElementById('filterDate').value;
+            
+            showNotification(`Filters applied: Type=${type}, Status=${status}, Date=${date}`);
+        }
+
+        function resetFilters() {
+            document.getElementById('filterType').value = 'all';
+            document.getElementById('filterStatus').value = 'all';
+            document.getElementById('filterDate').value = '';
+            showNotification('Filters reset');
+        }
+
+        // NEW: Loading Spinner
+        function showLoading(show) {
+            const spinner = document.getElementById('loadingSpinner');
+            if (show) {
+                spinner.classList.add('show');
+            } else {
+                spinner.classList.remove('show');
+            }
+        }
+
+        // NEW: Responsive Sidebar
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.dashboard-sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            sidebar.classList.toggle('collapsed');
+            overlay.classList.toggle('show');
+            
+            // Close sidebar when clicking overlay on mobile
+            if (window.innerWidth <= 992) {
+                overlay.onclick = () => {
+                    sidebar.classList.add('collapsed');
+                    overlay.classList.remove('show');
+                };
+            }
+        }
+
+        // Helper functions
+        function showNotification(message, type = 'success') {
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            notification.style.background = type === 'warning' ? '#f59e0b' : 
+                                          type === 'error' ? '#ef4444' : 
+                                          type === 'info' ? '#3b82f6' : '#10b981';
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function initializeAdminCharts() {
+            // Growth Chart
+            const growthCtx = document.getElementById('growthChart')?.getContext('2d');
+            if (growthCtx) {
+                new Chart(growthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                        datasets: [{
+                            label: 'New Users',
+                            data: [120, 180, 150, 220, 190, 250, 280],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }, {
+                            label: 'New Products',
+                            data: [85, 120, 95, 150, 130, 180, 210],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }, {
+                            label: 'New Orders',
+                            data: [45, 68, 52, 78, 65, 92, 105],
+                            borderColor: '#8b5cf6',
+                            backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart')?.getContext('2d');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Commission', 'Transaction Fees', 'Promotions', 'Subscriptions'],
+                        datasets: [{
+                            data: [65, 20, 10, 5],
+                            backgroundColor: [
+                                '#3b82f6',
+                                '#10b981',
+                                '#f59e0b',
+                                '#8b5cf6'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.label}: ₦${(context.raw * 12500000 / 100).toLocaleString()}`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Keep your existing functions
+        function viewVerification(businessName) {
+            showNotification(`Viewing verification details for ${businessName}`);
+        }
+
+        function approveVerification(button, businessName) {
+            if (confirm(`Approve ${businessName}? This action cannot be undone.`)) {
+                const row = button.closest('tr');
+                row.querySelector('.status-badge').className = 'status-badge approved';
+                row.querySelector('.status-badge').textContent = 'Approved';
+                showNotification(`${businessName} has been approved`);
+            }
+        }
+
+        function rejectVerification(button, businessName) {
+            if (confirm(`Reject ${businessName}? This action cannot be undone.`)) {
+                const row = button.closest('tr');
+                row.querySelector('.status-badge').className = 'status-badge rejected';
+                row.querySelector('.status-badge').textContent = 'Rejected';
+                showNotification(`${businessName} has been rejected`);
+            }
+        }
+
+        function requestInfo(businessName) {
+            const info = prompt(`Enter message requesting additional information from ${businessName}:`);
+            if (info) {
+                showNotification(`Information request sent to ${businessName}`);
+            }
+        }
+
+        function previewProduct(productName) {
+            showNotification(`Previewing ${productName}`);
+        }
+
+        function approveProduct(button, productName) {
+            if (confirm(`Approve ${productName} for listing?`)) {
+                const row = button.closest('tr');
+                row.querySelector('.status-badge').className = 'status-badge approved';
+                row.querySelector('.status-badge').textContent = 'Approved';
+                showNotification(`${productName} has been approved for listing`);
+            }
+        }
+
+        function rejectProduct(button, productName) {
+            if (confirm(`Reject ${productName}? Please provide a reason:`)) {
+                const row = button.closest('tr');
+                row.querySelector('.status-badge').className = 'status-badge rejected';
+                row.querySelector('.status-badge').textContent = 'Rejected';
+                showNotification(`${productName} has been rejected`);
+            }
+        }
+    </script>
+</body>
+</html>
